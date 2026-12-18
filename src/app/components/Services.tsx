@@ -1,17 +1,17 @@
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
-import { Monitor, FileText, Gauge } from "lucide-react";
 import { cardRevealVariants, springDefault, springPress, triggerHapticTick } from "../lib/motion";
 
 interface ServiceCardProps {
-  icon: React.ReactNode;
+  indexLabel: string;
+  category: string;
   title: string;
   description: string;
   tags: string[];
   index: number;
 }
 
-function ServiceCard({ icon, title, description, tags, index }: ServiceCardProps) {
+function ServiceCard({ indexLabel, category, title, description, tags, index }: ServiceCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
@@ -37,18 +37,36 @@ function ServiceCard({ icon, title, description, tags, index }: ServiceCardProps
     >
       <div
         style={{
-          width: "48px",
-          height: "48px",
-          background: "var(--surface-raised)",
-          borderRadius: "16px",
           display: "flex",
           alignItems: "center",
-          justifyContent: "center",
-          color: "var(--accent-ink)",
-          flexShrink: 0,
+          justifyContent: "space-between",
+          paddingBottom: "12px",
+          borderBottom: "1px solid var(--hairline)",
         }}
       >
-        {icon}
+        <span
+          className="tabular-nums"
+          style={{
+            fontFamily: "var(--font-display)",
+            fontSize: "28px",
+            fontWeight: 600,
+            color: "var(--accent-ink)",
+            lineHeight: 1,
+          }}
+        >
+          {indexLabel}
+        </span>
+        <span
+          style={{
+            fontFamily: "var(--font-mono)",
+            fontSize: "10px",
+            letterSpacing: "0.12em",
+            textTransform: "uppercase",
+            color: "var(--text-tertiary)",
+          }}
+        >
+          {category}
+        </span>
       </div>
 
       <div>
@@ -130,21 +148,24 @@ export function Services() {
 
   const services = [
     {
-      icon: <Monitor size={22} />,
+      indexLabel: "01",
+      category: "Engineering",
       title: "Full-Stack Web Applications",
       description:
         "End-to-end React, Next.js, and Node.js products built for speed, clean UX, and production scale — from zero to launch.",
       tags: ["React / Next.js", "TypeScript", "PostgreSQL", "Lighthouse 95+"],
     },
     {
-      icon: <FileText size={22} />,
+      indexLabel: "02",
+      category: "Automation",
       title: "Autonomous AI Agents & Workflows",
       description:
         "Production AI systems powered by Claude, OpenAI, and LangGraph — from B2B outreach and WhatsApp assistants to multi-agent pipelines.",
       tags: ["Claude API", "LangGraph", "Playwright", "BullMQ / Redis"],
     },
     {
-      icon: <Gauge size={22} />,
+      indexLabel: "03",
+      category: "On-Chain",
       title: "Web3 Protocols & Smart Contracts",
       description:
         "Secure Solidity smart contracts, on-chain ticketing, ZK escrow, and real-time security scanners with seamless wallet UX.",
