@@ -1,10 +1,6 @@
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
-
-const reveal = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.25, 0.1, 0.25, 1] } },
-};
+import { cardRevealVariants, springPress, triggerHapticTick } from "../lib/motion";
 
 interface Step {
   number: string;
@@ -12,53 +8,55 @@ interface Step {
   description: string;
 }
 
-function StepCard({ step, delay, isLast }: { step: Step; delay: number; isLast: boolean }) {
+function StepCard({ step, index, isLast }: { step: Step; index: number; isLast: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
     <motion.div
       ref={ref}
+      custom={index}
       initial="hidden"
       animate={inView ? "show" : "hidden"}
-      variants={reveal}
-      transition={{ delay }}
+      variants={cardRevealVariants}
       style={{
         textAlign: "center",
         padding: "0 16px",
         position: "relative",
       }}
     >
-      {/* Connector line — right side on desktop */}
       {!isLast && (
         <div
           className="hidden md:block"
           style={{
             position: "absolute",
-            top: "23px",
+            top: "24px",
             right: "-8%",
             width: "16%",
             height: "1px",
-            background: "linear-gradient(to right, #B8935A40, #B8935A80, #B8935A40)",
+            background: "var(--hairline-strong)",
             zIndex: 0,
           }}
         />
       )}
 
       <div
+        className="tabular-nums"
         style={{
           width: "48px",
           height: "48px",
-          borderRadius: "50%",
-          border: "2px solid #B8935A",
+          borderRadius: "var(--radius-pill)",
+          border: "1.5px solid var(--accent-border)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           margin: "0 auto 20px",
-          fontFamily: "'Cormorant Garamond', serif",
-          fontSize: "16px",
-          color: "#B8935A",
-          background: "#FAFAF8",
+          fontFamily: "var(--font-display)",
+          fontSize: "17px",
+          fontWeight: 600,
+          color: "var(--accent-ink)",
+          background: "var(--surface)",
+          boxShadow: "var(--shadow-sm)",
           position: "relative",
           zIndex: 1,
         }}
@@ -68,9 +66,9 @@ function StepCard({ step, delay, isLast }: { step: Step; delay: number; isLast: 
 
       <h3
         style={{
-          fontFamily: "'Cormorant Garamond', serif",
-          fontSize: "20px",
-          color: "#141414",
+          fontFamily: "var(--font-display)",
+          fontSize: "21px",
+          color: "var(--text-primary)",
           fontWeight: 400,
           marginBottom: "10px",
           lineHeight: 1.3,
@@ -80,9 +78,9 @@ function StepCard({ step, delay, isLast }: { step: Step; delay: number; isLast: 
       </h3>
       <p
         style={{
-          fontFamily: "'DM Sans', sans-serif",
+          fontFamily: "var(--font-sans)",
           fontSize: "14px",
-          color: "#717171",
+          color: "var(--text-secondary)",
           lineHeight: 1.7,
           margin: 0,
         }}
@@ -127,21 +125,22 @@ export function Process() {
   return (
     <section
       style={{
-        background: "#FFFFFF",
-        padding: "100px clamp(20px, 5vw, 60px)",
-        borderTop: "1px solid #E5E1DA",
+        background: "var(--surface)",
+        padding: "96px clamp(20px, 5vw, 60px)",
+        borderTop: "1px solid var(--hairline)",
       }}
     >
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
         <div ref={ref} style={{ textAlign: "center", marginBottom: "64px" }}>
           <motion.div
+            custom={0}
             initial="hidden"
             animate={inView ? "show" : "hidden"}
-            variants={reveal}
+            variants={cardRevealVariants}
             style={{
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: "var(--font-mono)",
               fontSize: "11px",
-              color: "#B8935A",
+              color: "var(--accent-ink)",
               letterSpacing: "0.15em",
               textTransform: "uppercase",
               marginBottom: "12px",
@@ -150,14 +149,14 @@ export function Process() {
             How It Works
           </motion.div>
           <motion.h2
+            custom={1}
             initial="hidden"
             animate={inView ? "show" : "hidden"}
-            variants={reveal}
-            transition={{ delay: 0.08 }}
+            variants={cardRevealVariants}
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "var(--font-display)",
               fontSize: "clamp(32px, 4vw, 44px)",
-              color: "#141414",
+              color: "var(--text-primary)",
               fontWeight: 400,
               lineHeight: 1.2,
               letterSpacing: "-0.01em",
@@ -167,34 +166,37 @@ export function Process() {
           </motion.h2>
         </div>
 
-        <div
-          className="spa-process-grid"
-        >
+        <div className="spa-process-grid">
           {steps.map((step, i) => (
-            <StepCard key={step.number} step={step} delay={i * 0.1} isLast={i === steps.length - 1} />
+            <StepCard key={step.number} step={step} index={i} isLast={i === steps.length - 1} />
           ))}
         </div>
 
         <div style={{ textAlign: "center" }}>
-          <button
-            onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+          <motion.button
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.97 }}
+            transition={springPress}
+            onClick={() => {
+              triggerHapticTick();
+              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+            }}
             style={{
-              fontFamily: "'DM Sans', sans-serif",
+              fontFamily: "var(--font-sans)",
               fontSize: "15px",
               fontWeight: 500,
-              background: "#B8935A",
+              background: "var(--accent)",
               color: "#FFFFFF",
               border: "none",
-              borderRadius: "8px",
-              padding: "14px 32px",
+              borderRadius: "var(--radius-control)",
+              padding: "0 32px",
+              minHeight: "48px",
               cursor: "pointer",
-              transition: "opacity 0.2s",
+              boxShadow: "var(--shadow-sm)",
             }}
-            onMouseEnter={e => (e.currentTarget.style.opacity = "0.87")}
-            onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
           >
             Start With a Free Call →
-          </button>
+          </motion.button>
         </div>
       </div>
     </section>

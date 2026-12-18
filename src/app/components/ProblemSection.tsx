@@ -1,49 +1,35 @@
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
+import { cardRevealVariants, springDefault } from "../lib/motion";
 
-const reveal = {
-  hidden: { opacity: 0, y: 28 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, ease: [0.25, 0.1, 0.25, 1] },
-  },
-};
-
-function ProblemCard({ number, title, desc, delay }: { number: string; title: string; desc: string; delay: number; }) {
+function ProblemCard({ number, title, desc, index }: { number: string; title: string; desc: string; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
     <motion.div
       ref={ref}
+      custom={index}
       initial="hidden"
       animate={inView ? "show" : "hidden"}
-      variants={reveal}
-      transition={{ delay }}
+      variants={cardRevealVariants}
+      whileHover={{ y: -4 }}
+      transition={springDefault}
       style={{
-        background: "#FFFFFF",
-        border: "1px solid #E5E1DA",
-        borderRadius: "14px",
+        background: "var(--surface)",
+        border: "1px solid var(--hairline)",
+        borderRadius: "var(--radius-card)",
         padding: "36px 32px",
-        boxShadow: "0 2px 24px rgba(0,0,0,0.07)",
-        transition: "transform 0.2s ease, box-shadow 0.2s ease",
-      }}
-      onMouseEnter={e => {
-        (e.currentTarget as HTMLDivElement).style.transform = "translateY(-6px)";
-        (e.currentTarget as HTMLDivElement).style.boxShadow = "0 8px 32px rgba(0,0,0,0.11)";
-      }}
-      onMouseLeave={e => {
-        (e.currentTarget as HTMLDivElement).style.transform = "translateY(0)";
-        (e.currentTarget as HTMLDivElement).style.boxShadow = "0 2px 24px rgba(0,0,0,0.07)";
+        boxShadow: "var(--shadow-sm)",
       }}
     >
       <div
+        className="tabular-nums"
         style={{
-          fontFamily: "'Cormorant Garamond', serif",
-          fontSize: "56px",
-          color: "#B8935A",
-          opacity: 0.18,
+          fontFamily: "var(--font-display)",
+          fontSize: "52px",
+          color: "var(--accent)",
+          opacity: 0.3,
           lineHeight: 1,
           marginBottom: "16px",
           fontWeight: 600,
@@ -53,9 +39,9 @@ function ProblemCard({ number, title, desc, delay }: { number: string; title: st
       </div>
       <h3
         style={{
-          fontFamily: "'Cormorant Garamond', serif",
-          fontSize: "22px",
-          color: "#141414",
+          fontFamily: "var(--font-display)",
+          fontSize: "24px",
+          color: "var(--text-primary)",
           fontWeight: 400,
           marginBottom: "10px",
           lineHeight: 1.3,
@@ -65,9 +51,9 @@ function ProblemCard({ number, title, desc, delay }: { number: string; title: st
       </h3>
       <p
         style={{
-          fontFamily: "'DM Sans', sans-serif",
+          fontFamily: "var(--font-sans)",
           fontSize: "14px",
-          color: "#717171",
+          color: "var(--text-secondary)",
           lineHeight: 1.7,
           margin: 0,
         }}
@@ -103,20 +89,21 @@ export function ProblemSection() {
   return (
     <section
       style={{
-        background: "#F4F1EC",
-        padding: "100px clamp(20px, 5vw, 60px)",
+        background: "var(--surface-raised)",
+        padding: "96px clamp(20px, 5vw, 60px)",
       }}
     >
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
         <div ref={headingRef} style={{ textAlign: "center", marginBottom: "56px" }}>
           <motion.h2
+            custom={0}
             initial="hidden"
             animate={inView ? "show" : "hidden"}
-            variants={reveal}
+            variants={cardRevealVariants}
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "var(--font-display)",
               fontSize: "clamp(32px, 4vw, 44px)",
-              color: "#141414",
+              color: "var(--text-primary)",
               fontWeight: 400,
               lineHeight: 1.2,
               marginBottom: "16px",
@@ -126,14 +113,14 @@ export function ProblemSection() {
             Most Clinic Websites Are Quietly Losing You Patients.
           </motion.h2>
           <motion.p
+            custom={1}
             initial="hidden"
             animate={inView ? "show" : "hidden"}
-            variants={reveal}
-            transition={{ delay: 0.1 }}
+            variants={cardRevealVariants}
             style={{
-              fontFamily: "'DM Sans', sans-serif",
+              fontFamily: "var(--font-sans)",
               fontSize: "16px",
-              color: "#717171",
+              color: "var(--text-secondary)",
               lineHeight: 1.7,
               maxWidth: "560px",
               margin: "0 auto",
@@ -151,7 +138,7 @@ export function ProblemSection() {
           }}
         >
           {problems.map((p, i) => (
-            <ProblemCard key={p.number} {...p} delay={i * 0.1} />
+            <ProblemCard key={p.number} {...p} index={i} />
           ))}
         </div>
       </div>

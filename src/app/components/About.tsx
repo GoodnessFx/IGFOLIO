@@ -1,11 +1,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
 import { Github, Linkedin, Twitter, Mail } from "lucide-react";
-
-const reveal = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.25, 0.1, 0.25, 1] } },
-};
+import { cardRevealVariants, springPress, triggerHapticTick } from "../lib/motion";
 
 export function About() {
   const ref = useRef<HTMLDivElement>(null);
@@ -38,8 +34,8 @@ export function About() {
     <section
       id="about"
       style={{
-        background: "#F4F1EC",
-        padding: "100px clamp(20px, 5vw, 60px)",
+        background: "var(--surface-raised)",
+        padding: "96px clamp(20px, 5vw, 60px)",
       }}
     >
       <div
@@ -52,65 +48,63 @@ export function About() {
       >
         {/* Photo column */}
         <motion.div
+          custom={0}
           initial="hidden"
           animate={inView ? "show" : "hidden"}
-          variants={reveal}
+          variants={cardRevealVariants}
           style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "24px" }}
         >
           <div
             style={{
               width: "280px",
               height: "280px",
-              borderRadius: "50%",
+              borderRadius: "var(--radius-pill)",
               overflow: "hidden",
-              border: "3px solid #E8D5B7",
-              boxShadow: "0 8px 40px rgba(184,147,90,0.18)",
-              transition: "transform 0.3s ease",
+              border: "3px solid var(--surface)",
+              boxShadow: "var(--shadow-md)",
+              background: "var(--surface)",
             }}
-            onMouseEnter={e => ((e.currentTarget as HTMLDivElement).style.transform = "scale(1.02)")}
-            onMouseLeave={e => ((e.currentTarget as HTMLDivElement).style.transform = "scale(1)")}
           >
             <img
               src="https://avatars.githubusercontent.com/u/111782624?v=4"
               alt="Goodness Iyamah"
-              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+              loading="lazy"
+              width={280}
+              height={280}
+              style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
             />
           </div>
 
           {/* Social links */}
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", justifyContent: "center" }}>
             {socials.map(s => (
-              <a
+              <motion.a
                 key={s.label}
+                whileTap={{ scale: 0.97 }}
+                transition={springPress}
+                onClick={() => triggerHapticTick()}
                 href={s.href}
                 target={s.href.startsWith("mailto") ? undefined : "_blank"}
                 rel="noopener noreferrer"
                 style={{
-                  fontFamily: "'DM Sans', sans-serif",
+                  fontFamily: "var(--font-sans)",
                   fontSize: "12px",
-                  color: "#717171",
-                  border: "1px solid #E5E1DA",
-                  borderRadius: "20px",
-                  padding: "5px 12px",
+                  fontWeight: 500,
+                  color: "var(--text-secondary)",
+                  background: "var(--surface)",
+                  border: "1px solid var(--hairline)",
+                  borderRadius: "var(--radius-pill)",
+                  padding: "0 14px",
+                  minHeight: "44px",
                   textDecoration: "none",
-                  display: "flex",
+                  display: "inline-flex",
                   alignItems: "center",
-                  gap: "5px",
-                  transition: "border-color 0.2s, color 0.2s",
-                }}
-                onMouseEnter={e => {
-                  const el = e.currentTarget as HTMLAnchorElement;
-                  el.style.borderColor = "#B8935A";
-                  el.style.color = "#B8935A";
-                }}
-                onMouseLeave={e => {
-                  const el = e.currentTarget as HTMLAnchorElement;
-                  el.style.borderColor = "#E5E1DA";
-                  el.style.color = "#717171";
+                  gap: "6px",
+                  boxShadow: "var(--shadow-sm)",
                 }}
               >
                 {s.icon} {s.label} ↗
-              </a>
+              </motion.a>
             ))}
           </div>
         </motion.div>
@@ -118,14 +112,14 @@ export function About() {
         {/* Copy column */}
         <div>
           <motion.div
+            custom={1}
             initial="hidden"
             animate={inView ? "show" : "hidden"}
-            variants={reveal}
-            transition={{ delay: 0.1 }}
+            variants={cardRevealVariants}
             style={{
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: "var(--font-mono)",
               fontSize: "11px",
-              color: "#B8935A",
+              color: "var(--accent-ink)",
               letterSpacing: "0.15em",
               textTransform: "uppercase",
               marginBottom: "20px",
@@ -135,15 +129,15 @@ export function About() {
           </motion.div>
 
           <motion.p
+            custom={2}
             initial="hidden"
             animate={inView ? "show" : "hidden"}
-            variants={reveal}
-            transition={{ delay: 0.15 }}
+            variants={cardRevealVariants}
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              fontSize: "clamp(18px, 2.5vw, 22px)",
-              color: "#141414",
-              lineHeight: 1.85,
+              fontFamily: "var(--font-display)",
+              fontSize: "clamp(20px, 2.5vw, 24px)",
+              color: "var(--text-primary)",
+              lineHeight: 1.75,
               marginBottom: "20px",
               fontWeight: 400,
             }}
@@ -152,16 +146,16 @@ export function About() {
           </motion.p>
 
           <motion.div
+            custom={3}
             initial="hidden"
             animate={inView ? "show" : "hidden"}
-            variants={reveal}
-            transition={{ delay: 0.22 }}
+            variants={cardRevealVariants}
           >
             <p
               style={{
-                fontFamily: "'DM Sans', sans-serif",
+                fontFamily: "var(--font-sans)",
                 fontSize: "15px",
-                color: "#717171",
+                color: "var(--text-secondary)",
                 lineHeight: 1.85,
                 marginBottom: "16px",
               }}
@@ -170,9 +164,9 @@ export function About() {
             </p>
             <p
               style={{
-                fontFamily: "'DM Sans', sans-serif",
+                fontFamily: "var(--font-sans)",
                 fontSize: "15px",
-                color: "#717171",
+                color: "var(--text-secondary)",
                 lineHeight: 1.85,
                 marginBottom: "16px",
               }}
@@ -181,9 +175,9 @@ export function About() {
             </p>
             <p
               style={{
-                fontFamily: "'DM Sans', sans-serif",
+                fontFamily: "var(--font-sans)",
                 fontSize: "15px",
-                color: "#717171",
+                color: "var(--text-secondary)",
                 lineHeight: 1.85,
                 marginBottom: "32px",
               }}
@@ -193,33 +187,33 @@ export function About() {
           </motion.div>
 
           <motion.div
+            custom={4}
             initial="hidden"
             animate={inView ? "show" : "hidden"}
-            variants={reveal}
-            transition={{ delay: 0.3 }}
+            variants={cardRevealVariants}
             style={{ display: "flex", flexDirection: "column", gap: "10px" }}
           >
             <div
               style={{
-                fontFamily: "'DM Mono', monospace",
+                fontFamily: "var(--font-mono)",
                 fontSize: "11px",
-                color: "#B8935A",
+                color: "var(--accent-ink)",
                 letterSpacing: "0.06em",
               }}
             >
               AVAILABLE FOR:{" "}
-              <span style={{ color: "#717171" }}>Contract · Full-time retainer · One-off projects</span>
+              <span style={{ color: "var(--text-secondary)" }}>Contract · Full-time retainer · One-off projects</span>
             </div>
             <div
               style={{
-                fontFamily: "'DM Mono', monospace",
+                fontFamily: "var(--font-mono)",
                 fontSize: "11px",
-                color: "#B8935A",
+                color: "var(--accent-ink)",
                 letterSpacing: "0.06em",
               }}
             >
               RESPONSE TIME:{" "}
-              <span style={{ color: "#717171" }}>Under 12 hours</span>
+              <span style={{ color: "var(--text-secondary)" }}>Under 12 hours</span>
             </div>
           </motion.div>
         </div>

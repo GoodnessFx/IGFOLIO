@@ -1,66 +1,50 @@
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
 import { Monitor, FileText, Gauge } from "lucide-react";
-
-const reveal = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.25, 0.1, 0.25, 1] } },
-};
+import { cardRevealVariants, springDefault, springPress, triggerHapticTick } from "../lib/motion";
 
 interface ServiceCardProps {
   icon: React.ReactNode;
   title: string;
   description: string;
   tags: string[];
-  delay: number;
+  index: number;
 }
 
-function ServiceCard({ icon, title, description, tags, delay }: ServiceCardProps) {
+function ServiceCard({ icon, title, description, tags, index }: ServiceCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
     <motion.div
       ref={ref}
+      custom={index}
       initial="hidden"
       animate={inView ? "show" : "hidden"}
-      variants={reveal}
-      transition={{ delay }}
+      variants={cardRevealVariants}
+      whileHover={{ y: -4 }}
+      transition={springDefault}
       style={{
-        background: "#FFFFFF",
-        border: "1px solid #E5E1DA",
-        borderRadius: "16px",
+        background: "var(--surface)",
+        border: "1px solid var(--hairline)",
+        borderRadius: "var(--radius-card)",
         padding: "36px 32px",
-        boxShadow: "0 2px 24px rgba(0,0,0,0.07)",
+        boxShadow: "var(--shadow-sm)",
         display: "flex",
         flexDirection: "column",
         gap: "20px",
-        transition: "border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease",
-        cursor: "default",
-      }}
-      onMouseEnter={e => {
-        const el = e.currentTarget as HTMLDivElement;
-        el.style.borderColor = "#B8935A";
-        el.style.boxShadow = "0 8px 40px rgba(184,147,90,0.14)";
-        el.style.transform = "translateY(-6px)";
-      }}
-      onMouseLeave={e => {
-        const el = e.currentTarget as HTMLDivElement;
-        el.style.borderColor = "#E5E1DA";
-        el.style.boxShadow = "0 2px 24px rgba(0,0,0,0.07)";
-        el.style.transform = "translateY(0)";
       }}
     >
       <div
         style={{
           width: "48px",
           height: "48px",
-          background: "#F4F1EC",
-          borderRadius: "12px",
+          background: "var(--surface-raised)",
+          borderRadius: "16px",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          color: "#B8935A",
+          color: "var(--accent-ink)",
           flexShrink: 0,
         }}
       >
@@ -70,9 +54,9 @@ function ServiceCard({ icon, title, description, tags, delay }: ServiceCardProps
       <div>
         <h3
           style={{
-            fontFamily: "'Cormorant Garamond', serif",
-            fontSize: "22px",
-            color: "#141414",
+            fontFamily: "var(--font-display)",
+            fontSize: "24px",
+            color: "var(--text-primary)",
             fontWeight: 400,
             marginBottom: "10px",
             lineHeight: 1.3,
@@ -82,9 +66,9 @@ function ServiceCard({ icon, title, description, tags, delay }: ServiceCardProps
         </h3>
         <p
           style={{
-            fontFamily: "'DM Sans', sans-serif",
+            fontFamily: "var(--font-sans)",
             fontSize: "14px",
-            color: "#717171",
+            color: "var(--text-secondary)",
             lineHeight: 1.75,
             margin: 0,
           }}
@@ -98,13 +82,13 @@ function ServiceCard({ icon, title, description, tags, delay }: ServiceCardProps
           <span
             key={t}
             style={{
-              fontFamily: "'DM Mono', monospace",
-              fontSize: "10px",
-              color: "#717171",
-              border: "1px solid #E5E1DA",
-              borderRadius: "20px",
-              padding: "3px 10px",
-              letterSpacing: "0.03em",
+              fontFamily: "var(--font-mono)",
+              fontSize: "11px",
+              color: "var(--text-secondary)",
+              background: "var(--surface-raised)",
+              borderRadius: "var(--radius-pill)",
+              padding: "4px 12px",
+              letterSpacing: "0.02em",
             }}
           >
             {t}
@@ -113,31 +97,28 @@ function ServiceCard({ icon, title, description, tags, delay }: ServiceCardProps
       </div>
 
       <div style={{ marginTop: "auto", paddingTop: "4px" }}>
-        <button
-          onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+        <motion.button
+          whileTap={{ scale: 0.97 }}
+          transition={springPress}
+          onClick={() => {
+            triggerHapticTick();
+            document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+          }}
           style={{
-            fontFamily: "'DM Sans', sans-serif",
+            fontFamily: "var(--font-sans)",
             fontSize: "13px",
             fontWeight: 500,
-            color: "#B8935A",
-            background: "transparent",
-            border: "1.5px solid #B8935A",
-            borderRadius: "8px",
-            padding: "9px 20px",
+            color: "var(--accent-ink)",
+            background: "var(--accent-soft)",
+            border: "1px solid var(--accent-border)",
+            borderRadius: "var(--radius-control)",
+            padding: "0 20px",
+            minHeight: "44px",
             cursor: "pointer",
-            transition: "background 0.2s, color 0.2s",
-          }}
-          onMouseEnter={e => {
-            e.currentTarget.style.background = "#B8935A";
-            e.currentTarget.style.color = "#fff";
-          }}
-          onMouseLeave={e => {
-            e.currentTarget.style.background = "transparent";
-            e.currentTarget.style.color = "#B8935A";
           }}
         >
           Get a Quote →
-        </button>
+        </motion.button>
       </div>
     </motion.div>
   );
@@ -175,20 +156,21 @@ export function Services() {
     <section
       id="services"
       style={{
-        background: "#FAFAF8",
-        padding: "100px clamp(20px, 5vw, 60px)",
+        background: "var(--bg)",
+        padding: "96px clamp(20px, 5vw, 60px)",
       }}
     >
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
         <div ref={ref} style={{ marginBottom: "56px" }}>
           <motion.div
+            custom={0}
             initial="hidden"
             animate={inView ? "show" : "hidden"}
-            variants={reveal}
+            variants={cardRevealVariants}
             style={{
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: "var(--font-mono)",
               fontSize: "11px",
-              color: "#B8935A",
+              color: "var(--accent-ink)",
               letterSpacing: "0.15em",
               textTransform: "uppercase",
               marginBottom: "12px",
@@ -197,14 +179,14 @@ export function Services() {
             What I Build for You
           </motion.div>
           <motion.h2
+            custom={1}
             initial="hidden"
             animate={inView ? "show" : "hidden"}
-            variants={reveal}
-            transition={{ delay: 0.08 }}
+            variants={cardRevealVariants}
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "var(--font-display)",
               fontSize: "clamp(32px, 4vw, 44px)",
-              color: "#141414",
+              color: "var(--text-primary)",
               fontWeight: 400,
               lineHeight: 1.2,
               letterSpacing: "-0.01em",
@@ -222,7 +204,7 @@ export function Services() {
           }}
         >
           {services.map((s, i) => (
-            <ServiceCard key={s.title} {...s} delay={i * 0.1} />
+            <ServiceCard key={s.title} {...s} index={i} />
           ))}
         </div>
       </div>

@@ -9,6 +9,10 @@ function useCountUp(target: number, duration: number, trigger: boolean) {
   const [value, setValue] = useState(0);
   useEffect(() => {
     if (!trigger) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      setValue(target);
+      return;
+    }
     let startTime: number | null = null;
     const step = (ts: number) => {
       if (!startTime) startTime = ts;
@@ -23,33 +27,39 @@ function useCountUp(target: number, duration: number, trigger: boolean) {
   return value;
 }
 
-function Stat({ value, suffix, label, delay }: { value: number; suffix: string; label: string; delay: number; }) {
+function Stat({ value, suffix, label, delay }: { value: number; suffix: string; label: string; delay: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
   const [fired, setFired] = useState(false);
-  useEffect(() => { if (inView) setTimeout(() => setFired(true), delay); }, [inView, delay]);
-  const count = useCountUp(value, 1500, fired);
+  useEffect(() => {
+    if (inView) {
+      const t = setTimeout(() => setFired(true), delay);
+      return () => clearTimeout(t);
+    }
+  }, [inView, delay]);
+  const count = useCountUp(value, 1400, fired);
 
   return (
-    <div ref={ref} style={{ textAlign: "center", padding: "0 32px" }}>
+    <div ref={ref} style={{ textAlign: "center", padding: "12px 32px" }}>
       <div
+        className="tabular-nums"
         style={{
-          fontFamily: "'Cormorant Garamond', serif",
+          fontFamily: "var(--font-display)",
           fontSize: "clamp(36px, 4vw, 52px)",
-          color: "#141414",
+          color: "var(--text-primary)",
           lineHeight: 1,
           fontWeight: 400,
           marginBottom: "6px",
         }}
       >
         {count}
-        <span style={{ color: "#B8935A" }}>{suffix}</span>
+        <span style={{ color: "var(--accent-ink)" }}>{suffix}</span>
       </div>
       <div
         style={{
-          fontFamily: "'DM Sans', sans-serif",
+          fontFamily: "var(--font-sans)",
           fontSize: "13px",
-          color: "#717171",
+          color: "var(--text-secondary)",
           lineHeight: 1.4,
         }}
       >
@@ -70,9 +80,9 @@ export function TrustBar() {
   return (
     <section
       style={{
-        background: "#FFFFFF",
-        borderTop: "1px solid #E5E1DA",
-        borderBottom: "1px solid #E5E1DA",
+        background: "var(--surface)",
+        borderTop: "1px solid var(--hairline)",
+        borderBottom: "1px solid var(--hairline)",
         padding: "56px clamp(20px, 5vw, 60px)",
       }}
     >
@@ -83,32 +93,32 @@ export function TrustBar() {
             justifyContent: "center",
             alignItems: "center",
             flexWrap: "wrap",
-            gap: "0",
+            gap: "8px 0",
           }}
         >
           {stats.map((s, i) => (
             <div key={s.label} style={{ display: "flex", alignItems: "center" }}>
               {i > 0 && (
                 <div
+                  className="hidden md:block"
                   style={{
                     width: "1px",
                     height: "52px",
-                    background: "#B8935A",
-                    opacity: 0.3,
+                    background: "var(--hairline-strong)",
                     flexShrink: 0,
                   }}
                 />
               )}
-              <Stat {...s} delay={i * 100} />
+              <Stat {...s} delay={i * 30} />
             </div>
           ))}
         </div>
         <div
           style={{
             textAlign: "center",
-            fontFamily: "'DM Mono', monospace",
+            fontFamily: "var(--font-mono)",
             fontSize: "11px",
-            color: "#717171",
+            color: "var(--text-tertiary)",
             marginTop: "28px",
             letterSpacing: "0.05em",
           }}

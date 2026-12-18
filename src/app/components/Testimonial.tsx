@@ -1,11 +1,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
 import { Star } from "lucide-react";
-
-const reveal = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.25, 0.1, 0.25, 1] } },
-};
+import { cardRevealVariants, springPress, triggerHapticTick } from "../lib/motion";
 
 export function Testimonial() {
   const ref = useRef<HTMLDivElement>(null);
@@ -14,8 +10,8 @@ export function Testimonial() {
   return (
     <section
       style={{
-        background: "#FFFFFF",
-        padding: "100px clamp(20px, 5vw, 60px)",
+        background: "var(--bg)",
+        padding: "96px clamp(20px, 5vw, 60px)",
       }}
     >
       <div
@@ -27,22 +23,24 @@ export function Testimonial() {
         }}
       >
         <motion.div
+          custom={0}
           initial="hidden"
           animate={inView ? "show" : "hidden"}
-          variants={reveal}
+          variants={cardRevealVariants}
           style={{
-            background: "#FAFAF8",
-            border: "1px solid #E5E1DA",
-            borderRadius: "16px",
-            padding: "clamp(32px, 5vw, 60px)",
-            boxShadow: "0 2px 24px rgba(0,0,0,0.07)",
+            background: "var(--surface)",
+            border: "1px solid var(--hairline)",
+            borderRadius: "var(--radius-card)",
+            padding: "clamp(32px, 5vw, 56px)",
+            boxShadow: "var(--shadow-md)",
           }}
         >
           <div
+            aria-label="5 out of 5 stars"
             style={{
               display: "flex",
               justifyContent: "center",
-              gap: "4px",
+              gap: "6px",
               marginBottom: "24px",
             }}
           >
@@ -50,17 +48,17 @@ export function Testimonial() {
               <Star
                 key={i}
                 size={18}
-                style={{ fill: "#B8935A", color: "#B8935A" }}
+                style={{ fill: "var(--accent)", color: "var(--accent)" }}
               />
             ))}
           </div>
 
           <blockquote
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
-              fontSize: "clamp(20px, 3vw, 28px)",
+              fontFamily: "var(--font-display)",
+              fontSize: "clamp(22px, 3vw, 28px)",
               fontStyle: "italic",
-              color: "#141414",
+              color: "var(--text-primary)",
               lineHeight: 1.6,
               margin: "0 0 24px",
               fontWeight: 400,
@@ -71,42 +69,37 @@ export function Testimonial() {
 
           <p
             style={{
-              fontFamily: "'DM Sans', sans-serif",
+              fontFamily: "var(--font-sans)",
               fontSize: "13px",
-              color: "#717171",
-              marginBottom: "24px",
+              color: "var(--text-tertiary)",
+              marginBottom: "28px",
             }}
           >
             — Dr. [Name], Aesthetic Clinic Owner, [City]
           </p>
 
-          <a
+          <motion.a
+            whileTap={{ scale: 0.97 }}
+            transition={springPress}
+            onClick={() => triggerHapticTick()}
             href="mailto:goodnessiyamah1@gmail.com?subject=References Request"
             style={{
-              fontFamily: "'DM Sans', sans-serif",
+              fontFamily: "var(--font-sans)",
               fontSize: "13px",
               fontWeight: 500,
-              color: "#B8935A",
-              border: "1.5px solid #B8935A",
-              borderRadius: "8px",
-              padding: "9px 20px",
+              color: "var(--accent-ink)",
+              background: "var(--accent-soft)",
+              border: "1px solid var(--accent-border)",
+              borderRadius: "var(--radius-control)",
+              padding: "0 22px",
+              minHeight: "44px",
               textDecoration: "none",
-              display: "inline-block",
-              transition: "background 0.2s, color 0.2s",
-            }}
-            onMouseEnter={e => {
-              const el = e.currentTarget as HTMLAnchorElement;
-              el.style.background = "#B8935A";
-              el.style.color = "#fff";
-            }}
-            onMouseLeave={e => {
-              const el = e.currentTarget as HTMLAnchorElement;
-              el.style.background = "transparent";
-              el.style.color = "#B8935A";
+              display: "inline-flex",
+              alignItems: "center",
             }}
           >
             Request References →
-          </a>
+          </motion.a>
         </motion.div>
       </div>
     </section>

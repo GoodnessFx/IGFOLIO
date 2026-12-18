@@ -1,11 +1,12 @@
 import { motion } from "motion/react";
+import { springDefault, springPress, triggerHapticTick } from "../lib/motion";
 
 const fadeItem = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 12 },
   show: (d: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.55, ease: [0.25, 0.1, 0.25, 1], delay: d },
+    transition: { ...springDefault, delay: d },
   }),
 };
 
@@ -14,38 +15,42 @@ function BrowserMockup() {
     <div
       className="spa-float"
       style={{
-        borderRadius: "14px",
+        borderRadius: "var(--radius-card)",
         overflow: "hidden",
-        boxShadow: "0 28px 80px rgba(0,0,0,0.15), 0 8px 24px rgba(0,0,0,0.1)",
-        border: "1px solid rgba(255,255,255,0.08)",
+        boxShadow: "var(--shadow-lg)",
+        border: "1px solid var(--hairline)",
+        background: "var(--surface)",
         userSelect: "none",
       }}
     >
-      {/* Chrome bar */}
+      {/* Light Apple Safari-style Chrome bar */}
       <div
         style={{
-          background: "#252525",
-          padding: "10px 14px",
+          background: "var(--surface-raised)",
+          borderBottom: "1px solid var(--hairline)",
+          padding: "12px 16px",
           display: "flex",
           alignItems: "center",
           gap: "12px",
         }}
       >
         <div style={{ display: "flex", gap: "6px", flexShrink: 0 }}>
-          <div style={{ width: 12, height: 12, borderRadius: "50%", background: "#FF5F57" }} />
-          <div style={{ width: 12, height: 12, borderRadius: "50%", background: "#FEBC2E" }} />
-          <div style={{ width: 12, height: 12, borderRadius: "50%", background: "#28C840" }} />
+          <div style={{ width: 11, height: 11, borderRadius: "50%", background: "#FF5F57" }} />
+          <div style={{ width: 11, height: 11, borderRadius: "50%", background: "#FEBC2E" }} />
+          <div style={{ width: 11, height: 11, borderRadius: "50%", background: "#28C840" }} />
         </div>
         <div
           style={{
             flex: 1,
-            background: "#3A3A3A",
-            borderRadius: "6px",
+            background: "var(--surface)",
+            border: "1px solid var(--hairline)",
+            borderRadius: "var(--radius-pill)",
             padding: "4px 12px",
-            fontFamily: "'DM Mono', monospace",
+            fontFamily: "var(--font-mono)",
             fontSize: "10px",
-            color: "#888",
+            color: "var(--text-tertiary)",
             letterSpacing: "0.02em",
+            textAlign: "center",
           }}
         >
           lumeskin.com
@@ -55,8 +60,8 @@ function BrowserMockup() {
       {/* Viewport */}
       <div
         style={{
-          background: "linear-gradient(160deg, #FDFAF6 0%, #F5EFE6 50%, #EDE2CE 100%)",
-          fontFamily: "'DM Sans', sans-serif",
+          background: "linear-gradient(160deg, #FFFFFF 0%, #FAF7F2 55%, #F2EAE0 100%)",
+          fontFamily: "var(--font-sans)",
         }}
       >
         {/* Fake nav */}
@@ -66,17 +71,16 @@ function BrowserMockup() {
             alignItems: "center",
             justifyContent: "space-between",
             padding: "12px 22px",
-            borderBottom: "1px solid rgba(184,147,90,0.12)",
-            background: "rgba(255,255,255,0.72)",
-            backdropFilter: "blur(8px)",
+            borderBottom: "1px solid var(--hairline)",
+            background: "rgba(255,255,255,0.82)",
           }}
         >
           <span
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "var(--font-display)",
               fontSize: "13px",
               fontStyle: "italic",
-              color: "#141414",
+              color: "var(--text-primary)",
               letterSpacing: "0.02em",
             }}
           >
@@ -88,7 +92,7 @@ function BrowserMockup() {
                 key={l}
                 style={{
                   fontSize: "8px",
-                  color: "#888",
+                  color: "var(--text-tertiary)",
                   textTransform: "uppercase",
                   letterSpacing: "0.07em",
                 }}
@@ -97,30 +101,28 @@ function BrowserMockup() {
               </span>
             ))}
           </div>
-          <button
+          <span
             style={{
-              background: "#B8935A",
+              background: "var(--accent)",
               color: "#fff",
-              border: "none",
-              borderRadius: "4px",
+              borderRadius: "var(--radius-pill)",
               padding: "4px 10px",
               fontSize: "8px",
               fontWeight: 600,
               letterSpacing: "0.04em",
-              cursor: "default",
             }}
           >
             Book Now
-          </button>
+          </span>
         </div>
 
         {/* Hero content */}
         <div style={{ padding: "28px 22px 16px", textAlign: "center" }}>
           <div
             style={{
-              fontFamily: "'DM Mono', monospace",
-              fontSize: "7px",
-              color: "#B8935A",
+              fontFamily: "var(--font-mono)",
+              fontSize: "7.5px",
+              color: "var(--accent-ink)",
               letterSpacing: "0.16em",
               textTransform: "uppercase",
               marginBottom: "10px",
@@ -130,9 +132,9 @@ function BrowserMockup() {
           </div>
           <div
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "var(--font-display)",
               fontSize: "28px",
-              color: "#141414",
+              color: "var(--text-primary)",
               lineHeight: 1.15,
               fontWeight: 400,
               marginBottom: "8px",
@@ -144,31 +146,28 @@ function BrowserMockup() {
           <div
             style={{
               fontSize: "9px",
-              color: "#888",
+              color: "var(--text-secondary)",
               lineHeight: 1.6,
-              marginBottom: "18px",
               maxWidth: "240px",
               margin: "0 auto 18px",
             }}
           >
             Advanced aesthetic treatments, personalized for you
           </div>
-          <button
+          <span
             style={{
-              background: "#B8935A",
+              background: "var(--accent)",
               color: "#fff",
-              border: "none",
-              borderRadius: "6px",
+              borderRadius: "var(--radius-pill)",
               padding: "9px 20px",
               fontSize: "9px",
               fontWeight: 600,
               letterSpacing: "0.04em",
-              cursor: "default",
               display: "inline-block",
             }}
           >
             Book a Free Consultation →
-          </button>
+          </span>
         </div>
 
         {/* Stats strip */}
@@ -178,15 +177,20 @@ function BrowserMockup() {
             justifyContent: "center",
             gap: "24px",
             padding: "12px 22px",
-            borderTop: "1px solid rgba(184,147,90,0.1)",
-            borderBottom: "1px solid rgba(184,147,90,0.1)",
-            background: "rgba(255,255,255,0.5)",
+            borderTop: "1px solid var(--hairline)",
+            borderBottom: "1px solid var(--hairline)",
+            background: "rgba(255,255,255,0.65)",
           }}
         >
           {[["500+", "Clients"], ["98%", "Satisfied"], ["10yr", "Experience"]].map(([val, lbl]) => (
             <div key={lbl} style={{ textAlign: "center" }}>
-              <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "14px", fontWeight: 600, color: "#141414" }}>{val}</div>
-              <div style={{ fontSize: "7px", color: "#888", textTransform: "uppercase", letterSpacing: "0.06em" }}>{lbl}</div>
+              <div
+                className="tabular-nums"
+                style={{ fontFamily: "var(--font-display)", fontSize: "14px", fontWeight: 600, color: "var(--text-primary)" }}
+              >
+                {val}
+              </div>
+              <div style={{ fontSize: "7px", color: "var(--text-tertiary)", textTransform: "uppercase", letterSpacing: "0.06em" }}>{lbl}</div>
             </div>
           ))}
         </div>
@@ -208,27 +212,27 @@ function BrowserMockup() {
             <div
               key={s.name}
               style={{
-                background: "rgba(255,255,255,0.88)",
-                borderRadius: "8px",
+                background: "var(--surface)",
+                borderRadius: "14px",
                 padding: "12px 10px",
-                boxShadow: "0 2px 12px rgba(0,0,0,0.06)",
-                border: "1px solid rgba(184,147,90,0.12)",
+                boxShadow: "var(--shadow-sm)",
+                border: "1px solid var(--hairline)",
                 textAlign: "center",
               }}
             >
-              <div style={{ color: "#B8935A", fontSize: "14px", marginBottom: "5px" }}>{s.sym}</div>
+              <div style={{ color: "var(--accent-ink)", fontSize: "14px", marginBottom: "5px" }}>{s.sym}</div>
               <div
                 style={{
-                  fontFamily: "'Cormorant Garamond', serif",
+                  fontFamily: "var(--font-display)",
                   fontSize: "11px",
                   fontWeight: 600,
-                  color: "#141414",
+                  color: "var(--text-primary)",
                   marginBottom: "2px",
                 }}
               >
                 {s.name}
               </div>
-              <div style={{ fontSize: "7.5px", color: "#888" }}>{s.desc}</div>
+              <div style={{ fontSize: "7.5px", color: "var(--text-tertiary)" }}>{s.desc}</div>
             </div>
           ))}
         </div>
@@ -242,9 +246,9 @@ export function Hero() {
     <section
       id="hero"
       style={{
-        minHeight: "100vh",
-        background: "var(--spa-bg)",
-        paddingTop: "64px",
+        minHeight: "92vh",
+        paddingTop: "96px",
+        paddingBottom: "32px",
         display: "flex",
         alignItems: "center",
       }}
@@ -254,21 +258,21 @@ export function Hero() {
         style={{
           maxWidth: "1100px",
           margin: "0 auto",
-          padding: "60px clamp(20px, 5vw, 60px)",
+          padding: "40px clamp(20px, 5vw, 60px)",
           width: "100%",
         }}
       >
         {/* Left column */}
         <div>
           <motion.div
-            custom={0.3}
+            custom={0.05}
             variants={fadeItem}
             initial="hidden"
             animate="show"
             style={{
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: "var(--font-mono)",
               fontSize: "11px",
-              color: "#B8935A",
+              color: "var(--accent-ink)",
               letterSpacing: "0.15em",
               textTransform: "uppercase",
               marginBottom: "20px",
@@ -278,15 +282,15 @@ export function Hero() {
           </motion.div>
 
           <motion.h1
-            custom={0.38}
+            custom={0.12}
             variants={fadeItem}
             initial="hidden"
             animate="show"
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "var(--font-display)",
               fontSize: "clamp(42px, 6vw, 68px)",
-              color: "#141414",
-              lineHeight: 1.08,
+              color: "var(--text-primary)",
+              lineHeight: 1.06,
               fontWeight: 400,
               marginBottom: "20px",
               letterSpacing: "-0.02em",
@@ -296,87 +300,91 @@ export function Hero() {
           </motion.h1>
 
           <motion.p
-            custom={0.46}
+            custom={0.18}
             variants={fadeItem}
             initial="hidden"
             animate="show"
             style={{
-              fontFamily: "'DM Sans', sans-serif",
+              fontFamily: "var(--font-sans)",
               fontSize: "17px",
-              color: "#717171",
+              color: "var(--text-secondary)",
               lineHeight: 1.7,
               maxWidth: "480px",
-              marginBottom: "36px",
+              marginBottom: "32px",
             }}
           >
             I build websites that turn visitors into booked consultations — built specifically for aesthetic clinics, med spas, and wellness centers.
           </motion.p>
 
           <motion.div
-            custom={0.54}
+            custom={0.24}
             variants={fadeItem}
             initial="hidden"
             animate="show"
             style={{ display: "flex", gap: "12px", flexWrap: "wrap", marginBottom: "28px" }}
           >
-            <button
-              onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+            <motion.button
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.97 }}
+              transition={springPress}
+              onClick={() => {
+                triggerHapticTick();
+                document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+              }}
               style={{
-                fontFamily: "'DM Sans', sans-serif",
+                fontFamily: "var(--font-sans)",
                 fontSize: "15px",
                 fontWeight: 500,
-                background: "#B8935A",
+                background: "var(--accent)",
                 color: "#FFFFFF",
                 border: "none",
-                borderRadius: "8px",
-                padding: "13px 28px",
+                borderRadius: "var(--radius-control)",
+                padding: "0 28px",
+                minHeight: "48px",
                 cursor: "pointer",
-                transition: "opacity 0.2s",
+                boxShadow: "var(--shadow-sm)",
               }}
-              onMouseEnter={e => (e.currentTarget.style.opacity = "0.87")}
-              onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
             >
               Book a Free Call →
-            </button>
-            <button
-              onClick={() => document.getElementById("work")?.scrollIntoView({ behavior: "smooth" })}
+            </motion.button>
+            <motion.button
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.97 }}
+              transition={springPress}
+              onClick={() => {
+                triggerHapticTick();
+                document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+              }}
               style={{
-                fontFamily: "'DM Sans', sans-serif",
+                fontFamily: "var(--font-sans)",
                 fontSize: "15px",
                 fontWeight: 500,
-                background: "transparent",
-                color: "#141414",
-                border: "1.5px solid #141414",
-                borderRadius: "8px",
-                padding: "13px 28px",
+                background: "var(--surface)",
+                color: "var(--text-primary)",
+                border: "1px solid var(--hairline-strong)",
+                borderRadius: "var(--radius-control)",
+                padding: "0 28px",
+                minHeight: "48px",
                 cursor: "pointer",
-                transition: "border-color 0.2s, color 0.2s",
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.borderColor = "#B8935A";
-                e.currentTarget.style.color = "#B8935A";
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.borderColor = "#141414";
-                e.currentTarget.style.color = "#141414";
+                boxShadow: "var(--shadow-sm)",
               }}
             >
               See My Work
-            </button>
+            </motion.button>
           </motion.div>
 
           <motion.div
-            custom={0.62}
+            custom={0.3}
             variants={fadeItem}
             initial="hidden"
             animate="show"
             style={{
-              fontFamily: "'DM Sans', sans-serif",
+              fontFamily: "var(--font-sans)",
               fontSize: "13px",
-              color: "#717171",
+              color: "var(--text-tertiary)",
               display: "flex",
               flexWrap: "wrap",
-              gap: "0",
+              gap: "8px 0",
               alignItems: "center",
             }}
           >
@@ -385,9 +393,9 @@ export function Hero() {
               "✓ 48hr turnaround on landing pages",
               "✓ Lighthouse 95+ on every build",
             ].map((item, i) => (
-              <span key={i} style={{ display: "flex", alignItems: "center", gap: "0" }}>
+              <span key={i} style={{ display: "flex", alignItems: "center" }}>
                 {i > 0 && (
-                  <span style={{ color: "#B8935A", margin: "0 10px", fontSize: "8px" }}>●</span>
+                  <span style={{ color: "var(--accent-ink)", margin: "0 10px", fontSize: "8px" }}>●</span>
                 )}
                 {item}
               </span>
@@ -397,7 +405,7 @@ export function Hero() {
 
         {/* Right column — Browser Mockup */}
         <motion.div
-          custom={0.4}
+          custom={0.2}
           variants={fadeItem}
           initial="hidden"
           animate="show"

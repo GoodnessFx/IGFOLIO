@@ -1,30 +1,32 @@
 import { useState, useRef, useEffect } from "react";
-import { motion, useInView, AnimatePresence } from "motion/react";
-import { ExternalLink, Github } from "lucide-react";
-import { projects, palettes, type Category } from "../data/projects";
+import { motion, useInView, AnimatePresence, type PanInfo } from "motion/react";
+import { ExternalLink, Github, X, Sparkles, ArrowUpRight } from "lucide-react";
+import { projects, palettes, type Category, type Project } from "../data/projects";
+import {
+  cardRevealVariants,
+  springDefault,
+  springPress,
+  springSheet,
+  triggerHapticTick,
+} from "../lib/motion";
 
-const reveal = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.25, 0.1, 0.25, 1] } },
-};
-
-function MiniMockup({ palette }: { palette: number }) {
+function MiniMockup({ palette, height = 128 }: { palette: number; height?: number }) {
   const bg = palettes[palette]?.bg ?? palettes[0].bg;
   return (
     <div
       style={{
-        borderRadius: "10px 10px 0 0",
         overflow: "hidden",
-        borderBottom: "1px solid #E5E1DA",
+        borderBottom: "1px solid var(--hairline)",
       }}
     >
       <div
         style={{
-          background: "#252525",
-          padding: "8px 12px",
+          background: "var(--surface-raised)",
+          padding: "8px 14px",
           display: "flex",
           alignItems: "center",
           gap: "8px",
+          borderBottom: "1px solid var(--hairline)",
         }}
       >
         <div style={{ display: "flex", gap: "5px" }}>
@@ -36,15 +38,16 @@ function MiniMockup({ palette }: { palette: number }) {
           style={{
             flex: 1,
             height: "14px",
-            background: "#3A3A3A",
-            borderRadius: "4px",
+            background: "var(--surface)",
+            border: "1px solid var(--hairline)",
+            borderRadius: "var(--radius-pill)",
           }}
         />
       </div>
       <div
         style={{
           background: bg,
-          height: "120px",
+          height: `${height}px`,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -57,26 +60,26 @@ function MiniMockup({ palette }: { palette: number }) {
           style={{
             width: "60%",
             height: "10px",
-            background: "rgba(255,255,255,0.55)",
-            borderRadius: "4px",
+            background: "rgba(255,255,255,0.75)",
+            borderRadius: "var(--radius-pill)",
           }}
         />
         <div
           style={{
             width: "40%",
             height: "8px",
-            background: "rgba(255,255,255,0.35)",
-            borderRadius: "4px",
+            background: "rgba(255,255,255,0.5)",
+            borderRadius: "var(--radius-pill)",
           }}
         />
         <div
           style={{
-            width: "80px",
+            width: "84px",
             height: "22px",
-            background: "#B8935A",
-            borderRadius: "4px",
+            background: "var(--accent)",
+            borderRadius: "var(--radius-pill)",
             marginTop: "4px",
-            opacity: 0.85,
+            opacity: 0.9,
           }}
         />
       </div>
@@ -84,38 +87,56 @@ function MiniMockup({ palette }: { palette: number }) {
   );
 }
 
-function ProjectCard({ project, featured }: { project: typeof projects[0]; featured?: boolean }) {
+function ProjectCard({
+  project,
+  index,
+  onSelect,
+}: {
+  project: Project;
+  index: number;
+  onSelect: (p: Project) => void;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
     <motion.div
       ref={ref}
+      layoutId={`project-card-${project.id}`}
+      custom={index}
       initial="hidden"
       animate={inView ? "show" : "hidden"}
-      variants={reveal}
+      variants={cardRevealVariants}
+      whileHover={{ y: -4 }}
+      whileTap={{ scale: 0.97 }}
+      transition={springDefault}
+      onClick={() => {
+        triggerHapticTick();
+        onSelect(project);
+      }}
+      role="button"
+      tabIndex={0}
+      onKeyDown={e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          triggerHapticTick();
+          onSelect(project);
+        }
+      }}
+      aria-label={`Inspect ${project.name} details`}
       style={{
-        background: "#FFFFFF",
-        border: "1px solid #E5E1DA",
-        borderRadius: "14px",
+        background: "var(--surface)",
+        border: "1px solid var(--hairline)",
+        borderRadius: "var(--radius-card)",
         overflow: "hidden",
-        boxShadow: "0 2px 24px rgba(0,0,0,0.07)",
-        transition: "transform 0.2s ease, box-shadow 0.2s ease",
-        gridColumn: featured ? "1 / -1" : undefined,
-      }}
-      onMouseEnter={e => {
-        const el = e.currentTarget as HTMLDivElement;
-        el.style.transform = "translateY(-6px)";
-        el.style.boxShadow = "0 12px 40px rgba(0,0,0,0.12)";
-      }}
-      onMouseLeave={e => {
-        const el = e.currentTarget as HTMLDivElement;
-        el.style.transform = "translateY(0)";
-        el.style.boxShadow = "0 2px 24px rgba(0,0,0,0.07)";
+        boxShadow: "var(--shadow-sm)",
+        cursor: "pointer",
+        display: "flex",
+        flexDirection: "column",
       }}
     >
       <MiniMockup palette={project.palette} />
-      <div style={{ padding: "20px 22px 24px" }}>
+      <div style={{ padding: "22px 24px 24px", display: "flex", flexDirection: "column", flex: 1 }}>
         <div
           style={{
             display: "flex",
@@ -127,25 +148,25 @@ function ProjectCard({ project, featured }: { project: typeof projects[0]; featu
         >
           <div
             style={{
-              fontFamily: "'DM Sans', sans-serif",
-              fontSize: "15px",
-              fontWeight: 500,
-              color: "#141414",
+              fontFamily: "var(--font-sans)",
+              fontSize: "16px",
+              fontWeight: 600,
+              color: "var(--text-primary)",
             }}
           >
             {project.name}
           </div>
           <span
             style={{
-              fontFamily: "'DM Mono', monospace",
-              fontSize: "9px",
-              color: "#B8935A",
-              border: "1px solid #E8D5B7",
-              borderRadius: "20px",
-              padding: "3px 9px",
+              fontFamily: "var(--font-mono)",
+              fontSize: "10px",
+              color: "var(--accent-ink)",
+              background: "var(--accent-soft)",
+              borderRadius: "var(--radius-pill)",
+              padding: "4px 10px",
               whiteSpace: "nowrap",
               flexShrink: 0,
-              letterSpacing: "0.04em",
+              letterSpacing: "0.03em",
             }}
           >
             {project.type}
@@ -153,9 +174,9 @@ function ProjectCard({ project, featured }: { project: typeof projects[0]; featu
         </div>
         <p
           style={{
-            fontFamily: "'DM Sans', sans-serif",
-            fontSize: "13px",
-            color: "#717171",
+            fontFamily: "var(--font-sans)",
+            fontSize: "14px",
+            color: "var(--text-secondary)",
             lineHeight: 1.65,
             marginBottom: "12px",
             display: "-webkit-box",
@@ -168,54 +189,58 @@ function ProjectCard({ project, featured }: { project: typeof projects[0]; featu
         </p>
         {project.result && (
           <div
+            className="tabular-nums"
             style={{
-              fontFamily: "'DM Sans', sans-serif",
+              fontFamily: "var(--font-sans)",
               fontSize: "12px",
-              color: "#B8935A",
+              color: "var(--accent-ink)",
               fontWeight: 500,
-              marginBottom: "12px",
+              marginBottom: "14px",
             }}
           >
             {project.result}
           </div>
         )}
-        <div
-          style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "16px" }}
-        >
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", marginBottom: "16px" }}>
           {project.tags.map(t => (
             <span
               key={t}
               style={{
-                fontFamily: "'DM Mono', monospace",
-                fontSize: "9px",
-                color: "#717171",
-                border: "1px solid #E5E1DA",
-                borderRadius: "20px",
-                padding: "2px 8px",
+                fontFamily: "var(--font-mono)",
+                fontSize: "10px",
+                color: "var(--text-secondary)",
+                background: "var(--surface-raised)",
+                borderRadius: "var(--radius-pill)",
+                padding: "3px 10px",
               }}
             >
               {t}
             </span>
           ))}
         </div>
-        <div style={{ display: "flex", gap: "12px" }}>
+        <div
+          style={{ display: "flex", gap: "12px", marginTop: "auto", alignItems: "center" }}
+          onClick={e => e.stopPropagation()}
+        >
           {project.live && (
             <a
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
               style={{
-                fontFamily: "'DM Sans', sans-serif",
-                fontSize: "12px",
-                color: "#B8935A",
-                display: "flex",
+                fontFamily: "var(--font-sans)",
+                fontSize: "13px",
+                color: "var(--accent-ink)",
+                display: "inline-flex",
                 alignItems: "center",
                 gap: "4px",
                 textDecoration: "none",
                 fontWeight: 500,
+                minHeight: "44px",
+                padding: "0 4px",
               }}
             >
-              View Live <ExternalLink size={12} />
+              View Live <ExternalLink size={13} />
             </a>
           )}
           {project.github && (
@@ -224,20 +249,284 @@ function ProjectCard({ project, featured }: { project: typeof projects[0]; featu
               target="_blank"
               rel="noopener noreferrer"
               style={{
-                fontFamily: "'DM Sans', sans-serif",
-                fontSize: "12px",
-                color: "#717171",
-                display: "flex",
+                fontFamily: "var(--font-sans)",
+                fontSize: "13px",
+                color: "var(--text-secondary)",
+                display: "inline-flex",
                 alignItems: "center",
                 gap: "4px",
                 textDecoration: "none",
+                minHeight: "44px",
+                padding: "0 4px",
               }}
             >
-              <Github size={12} /> GitHub
+              <Github size={13} /> GitHub
             </a>
           )}
         </div>
       </div>
+    </motion.div>
+  );
+}
+
+function ProjectDetailSheet({
+  project,
+  onClose,
+}: {
+  project: Project;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+
+  const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
+    if (info.offset.y > 90 || info.velocity.y > 500) {
+      triggerHapticTick();
+      onClose();
+    }
+  };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={onClose}
+      style={{
+        position: "fixed",
+        inset: 0,
+        zIndex: 130,
+        background: "rgba(0, 0, 0, 0.28)",
+        backdropFilter: "blur(10px)",
+        WebkitBackdropFilter: "blur(10px)",
+        display: "flex",
+        alignItems: "flex-end",
+        justifyContent: "center",
+        padding: "12px",
+      }}
+      className="md:items-center"
+    >
+      <motion.div
+        layoutId={`project-card-${project.id}`}
+        transition={springSheet}
+        drag="y"
+        dragConstraints={{ top: 0, bottom: 0 }}
+        dragElastic={{ top: 0.08, bottom: 0.45 }}
+        onDragEnd={handleDragEnd}
+        onClick={e => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sheet-project-title"
+        className="liquid-glass-strong"
+        style={{
+          width: "100%",
+          maxWidth: "580px",
+          borderRadius: "var(--radius-sheet)",
+          overflow: "hidden",
+          background: "rgba(255, 255, 255, 0.94)",
+          boxShadow: "var(--shadow-lg)",
+          maxHeight: "90vh",
+          overflowY: "auto",
+        }}
+      >
+        {/* Drag handle (mobile) + round close button */}
+        <div
+          style={{
+            position: "relative",
+            padding: "12px 16px 0",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <div
+            aria-hidden="true"
+            className="md:hidden"
+            style={{
+              width: "40px",
+              height: "5px",
+              borderRadius: "var(--radius-pill)",
+              background: "var(--hairline-strong)",
+            }}
+          />
+          <motion.button
+            whileTap={{ scale: 0.97 }}
+            transition={springPress}
+            onClick={() => {
+              triggerHapticTick();
+              onClose();
+            }}
+            aria-label="Close project details"
+            style={{
+              position: "absolute",
+              right: "16px",
+              top: "12px",
+              width: "44px",
+              height: "44px",
+              borderRadius: "var(--radius-pill)",
+              border: "1px solid var(--hairline)",
+              background: "var(--surface)",
+              color: "var(--text-primary)",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              cursor: "pointer",
+              zIndex: 2,
+              boxShadow: "var(--shadow-sm)",
+            }}
+          >
+            <X size={18} />
+          </motion.button>
+        </div>
+
+        <div style={{ padding: "12px 24px 28px" }}>
+          <div style={{ borderRadius: "var(--radius-control)", overflow: "hidden", border: "1px solid var(--hairline)", marginBottom: "20px" }}>
+            <MiniMockup palette={project.palette} height={160} />
+          </div>
+
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", marginBottom: "10px", flexWrap: "wrap" }}>
+            <h3
+              id="sheet-project-title"
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "28px",
+                fontWeight: 400,
+                color: "var(--text-primary)",
+                margin: 0,
+              }}
+            >
+              {project.name}
+            </h3>
+            <span
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: "11px",
+                color: "var(--accent-ink)",
+                background: "var(--accent-soft)",
+                borderRadius: "var(--radius-pill)",
+                padding: "4px 12px",
+              }}
+            >
+              {project.type}
+            </span>
+          </div>
+
+          <p
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: "15px",
+              color: "var(--text-secondary)",
+              lineHeight: 1.7,
+              marginBottom: "16px",
+            }}
+          >
+            {project.description}
+          </p>
+
+          {project.result && (
+            <div
+              className="tabular-nums"
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: "14px",
+                fontWeight: 500,
+                color: "var(--accent-ink)",
+                background: "var(--accent-soft)",
+                padding: "12px 16px",
+                borderRadius: "var(--radius-sm)",
+                marginBottom: "18px",
+              }}
+            >
+              {project.result}
+            </div>
+          )}
+
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginBottom: "24px" }}>
+            {project.tags.map(t => (
+              <span
+                key={t}
+                style={{
+                  fontFamily: "var(--font-mono)",
+                  fontSize: "11px",
+                  color: "var(--text-secondary)",
+                  background: "var(--surface-raised)",
+                  borderRadius: "var(--radius-pill)",
+                  padding: "5px 12px",
+                }}
+              >
+                {t}
+              </span>
+            ))}
+          </div>
+
+          <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+            {project.live && (
+              <motion.a
+                whileTap={{ scale: 0.97 }}
+                transition={springPress}
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  flex: 1,
+                  minWidth: "160px",
+                  minHeight: "48px",
+                  borderRadius: "var(--radius-control)",
+                  background: "var(--accent)",
+                  color: "#FFFFFF",
+                  fontFamily: "var(--font-sans)",
+                  fontSize: "14px",
+                  fontWeight: 500,
+                  textDecoration: "none",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "6px",
+                }}
+              >
+                View Live <ArrowUpRight size={16} />
+              </motion.a>
+            )}
+            {project.github && (
+              <motion.a
+                whileTap={{ scale: 0.97 }}
+                transition={springPress}
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  flex: 1,
+                  minWidth: "160px",
+                  minHeight: "48px",
+                  borderRadius: "var(--radius-control)",
+                  background: "var(--surface-raised)",
+                  border: "1px solid var(--hairline-strong)",
+                  color: "var(--text-primary)",
+                  fontFamily: "var(--font-sans)",
+                  fontSize: "14px",
+                  fontWeight: 500,
+                  textDecoration: "none",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  gap: "6px",
+                }}
+              >
+                <Github size={16} /> GitHub
+              </motion.a>
+            )}
+          </div>
+        </div>
+      </motion.div>
     </motion.div>
   );
 }
@@ -252,19 +541,9 @@ const TABS: { label: string; value: Category }[] = [
 export function Projects() {
   const [active, setActive] = useState<Category>("all");
   const [showAll, setShowAll] = useState(false);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const [indicator, setIndicator] = useState({ left: 0, width: 0 });
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const headingRef = useRef<HTMLDivElement>(null);
   const inView = useInView(headingRef, { once: true, margin: "-60px" });
-
-  const activeIdx = TABS.findIndex(t => t.value === active);
-
-  useEffect(() => {
-    const el = tabRefs.current[activeIdx];
-    if (el) {
-      setIndicator({ left: el.offsetLeft, width: el.offsetWidth });
-    }
-  }, [activeIdx]);
 
   const featured = projects.filter(p => p.featured);
   const standard = projects.filter(p => !p.featured);
@@ -280,20 +559,23 @@ export function Projects() {
     <section
       id="work"
       style={{
-        background: "#FFFFFF",
-        padding: "100px clamp(20px, 5vw, 60px)",
+        background: "var(--surface)",
+        padding: "96px clamp(20px, 5vw, 60px)",
+        borderTop: "1px solid var(--hairline)",
+        borderBottom: "1px solid var(--hairline)",
       }}
     >
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
         <div ref={headingRef} style={{ marginBottom: "48px" }}>
           <motion.div
+            custom={0}
             initial="hidden"
             animate={inView ? "show" : "hidden"}
-            variants={reveal}
+            variants={cardRevealVariants}
             style={{
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: "var(--font-mono)",
               fontSize: "11px",
-              color: "#B8935A",
+              color: "var(--accent-ink)",
               letterSpacing: "0.15em",
               textTransform: "uppercase",
               marginBottom: "12px",
@@ -302,59 +584,84 @@ export function Projects() {
             Selected Work
           </motion.div>
           <motion.h2
+            custom={1}
             initial="hidden"
             animate={inView ? "show" : "hidden"}
-            variants={reveal}
-            transition={{ delay: 0.08 }}
+            variants={cardRevealVariants}
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "var(--font-display)",
               fontSize: "clamp(32px, 4vw, 44px)",
-              color: "#141414",
+              color: "var(--text-primary)",
               fontWeight: 400,
               lineHeight: 1.2,
               letterSpacing: "-0.01em",
-              marginBottom: "36px",
+              marginBottom: "28px",
             }}
           >
             Sites Built to Book
           </motion.h2>
 
-          {/* Filter tabs */}
-          <div style={{ position: "relative", display: "inline-flex", gap: "4px" }}>
-            <div
-              style={{
-                position: "absolute",
-                bottom: "-2px",
-                left: 0,
-                height: "2px",
-                background: "#B8935A",
-                borderRadius: "2px",
-                transition: "left 0.25s cubic-bezier(0.4,0,0.2,1), width 0.25s cubic-bezier(0.4,0,0.2,1)",
-                transform: `translateX(${indicator.left}px)`,
-                width: `${indicator.width}px`,
-              }}
-            />
-            {TABS.map((tab, i) => (
-              <button
-                key={tab.value}
-                ref={el => { tabRefs.current[i] = el; }}
-                onClick={() => { setActive(tab.value); setShowAll(false); }}
-                style={{
-                  fontFamily: "'DM Sans', sans-serif",
-                  fontSize: "13px",
-                  color: active === tab.value ? "#141414" : "#717171",
-                  background: "none",
-                  border: "none",
-                  cursor: "pointer",
-                  padding: "6px 12px",
-                  transition: "color 0.2s",
-                  fontWeight: active === tab.value ? 500 : 400,
-                  position: "relative",
-                }}
-              >
-                {tab.label}
-              </button>
-            ))}
+          {/* Filter pills */}
+          <div
+            role="tablist"
+            aria-label="Project categories"
+            style={{
+              display: "inline-flex",
+              flexWrap: "wrap",
+              gap: "6px",
+              padding: "4px",
+              background: "var(--surface-raised)",
+              borderRadius: "var(--radius-pill)",
+              border: "1px solid var(--hairline)",
+            }}
+          >
+            {TABS.map(tab => {
+              const isSelected = active === tab.value;
+              return (
+                <motion.button
+                  key={tab.value}
+                  role="tab"
+                  aria-selected={isSelected}
+                  whileTap={{ scale: 0.97 }}
+                  transition={springPress}
+                  onClick={() => {
+                    triggerHapticTick();
+                    setActive(tab.value);
+                    setShowAll(false);
+                  }}
+                  style={{
+                    position: "relative",
+                    fontFamily: "var(--font-sans)",
+                    fontSize: "13px",
+                    color: isSelected ? "var(--text-primary)" : "var(--text-secondary)",
+                    background: "transparent",
+                    border: "none",
+                    cursor: "pointer",
+                    padding: "0 16px",
+                    minHeight: "44px",
+                    borderRadius: "var(--radius-pill)",
+                    fontWeight: isSelected ? 600 : 500,
+                    zIndex: 1,
+                  }}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="projects-filter-pill"
+                      transition={springDefault}
+                      style={{
+                        position: "absolute",
+                        inset: 0,
+                        borderRadius: "var(--radius-pill)",
+                        background: "var(--surface)",
+                        boxShadow: "var(--shadow-sm)",
+                        zIndex: -1,
+                      }}
+                    />
+                  )}
+                  {tab.label}
+                </motion.button>
+              );
+            })}
           </div>
         </div>
 
@@ -363,13 +670,13 @@ export function Projects() {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
               gap: "24px",
               marginBottom: "24px",
             }}
           >
-            {featured.map(p => (
-              <ProjectCard key={p.id} project={p} />
+            {featured.map((p, i) => (
+              <ProjectCard key={p.id} project={p} index={i} onSelect={setSelectedProject} />
             ))}
           </div>
         )}
@@ -380,27 +687,83 @@ export function Projects() {
             key={active}
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
               gap: "24px",
             }}
           >
             {visibleStandard.length > 0 ? (
-              visibleStandard.map(p => <ProjectCard key={p.id} project={p} />)
+              visibleStandard.map((p, i) => (
+                <ProjectCard key={p.id} project={p} index={i} onSelect={setSelectedProject} />
+              ))
             ) : (
               <div
                 style={{
                   gridColumn: "1 / -1",
                   textAlign: "center",
-                  padding: "60px 20px",
-                  fontFamily: "'DM Sans', sans-serif",
-                  fontSize: "15px",
-                  color: "#717171",
+                  padding: "64px 24px",
+                  background: "var(--surface-raised)",
+                  borderRadius: "var(--radius-card)",
+                  border: "1px solid var(--hairline)",
                 }}
               >
-                <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "22px", display: "block", marginBottom: "8px" }}>
+                <div
+                  style={{
+                    width: "48px",
+                    height: "48px",
+                    borderRadius: "var(--radius-pill)",
+                    background: "var(--surface)",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "var(--accent-ink)",
+                    marginBottom: "16px",
+                    boxShadow: "var(--shadow-sm)",
+                  }}
+                >
+                  <Sparkles size={20} />
+                </div>
+                <div
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    fontSize: "24px",
+                    color: "var(--text-primary)",
+                    marginBottom: "8px",
+                  }}
+                >
                   Coming Soon
-                </span>
-                Med spa projects launching shortly. Book a free call to discuss your clinic.
+                </div>
+                <p
+                  style={{
+                    fontFamily: "var(--font-sans)",
+                    fontSize: "15px",
+                    color: "var(--text-secondary)",
+                    marginBottom: "20px",
+                  }}
+                >
+                  Med spa projects launching shortly. Book a free call to discuss your clinic.
+                </p>
+                <motion.button
+                  whileTap={{ scale: 0.97 }}
+                  transition={springPress}
+                  onClick={() => {
+                    triggerHapticTick();
+                    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  style={{
+                    fontFamily: "var(--font-sans)",
+                    fontSize: "14px",
+                    fontWeight: 500,
+                    background: "var(--accent)",
+                    color: "#FFFFFF",
+                    border: "none",
+                    borderRadius: "var(--radius-control)",
+                    padding: "0 24px",
+                    minHeight: "44px",
+                    cursor: "pointer",
+                  }}
+                >
+                  Book a Free Call →
+                </motion.button>
               </div>
             )}
           </div>
@@ -409,34 +772,41 @@ export function Projects() {
         {/* Load more */}
         {filteredStandard.length > 6 && !showAll && (
           <div style={{ textAlign: "center", marginTop: "40px" }}>
-            <button
-              onClick={() => setShowAll(true)}
+            <motion.button
+              whileTap={{ scale: 0.97 }}
+              transition={springPress}
+              onClick={() => {
+                triggerHapticTick();
+                setShowAll(true);
+              }}
               style={{
-                fontFamily: "'DM Sans', sans-serif",
+                fontFamily: "var(--font-sans)",
                 fontSize: "14px",
                 fontWeight: 500,
-                color: "#141414",
-                background: "transparent",
-                border: "1.5px solid #E5E1DA",
-                borderRadius: "8px",
-                padding: "12px 28px",
+                color: "var(--text-primary)",
+                background: "var(--surface)",
+                border: "1px solid var(--hairline-strong)",
+                borderRadius: "var(--radius-control)",
+                padding: "0 28px",
+                minHeight: "48px",
                 cursor: "pointer",
-                transition: "border-color 0.2s, color 0.2s",
-              }}
-              onMouseEnter={e => {
-                e.currentTarget.style.borderColor = "#B8935A";
-                e.currentTarget.style.color = "#B8935A";
-              }}
-              onMouseLeave={e => {
-                e.currentTarget.style.borderColor = "#E5E1DA";
-                e.currentTarget.style.color = "#141414";
+                boxShadow: "var(--shadow-sm)",
               }}
             >
               Load More Projects
-            </button>
+            </motion.button>
           </div>
         )}
       </div>
+
+      <AnimatePresence>
+        {selectedProject && (
+          <ProjectDetailSheet
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 }

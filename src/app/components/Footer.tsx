@@ -1,4 +1,6 @@
 import { Github, Linkedin, Twitter, Mail } from "lucide-react";
+import { motion } from "motion/react";
+import { springPress, triggerHapticTick } from "../lib/motion";
 
 export function Footer() {
   const socials = [
@@ -11,40 +13,47 @@ export function Footer() {
   return (
     <footer
       style={{
-        background: "#FAFAF8",
-        borderTop: "1px solid #E5E1DA",
-        padding: "40px clamp(20px, 5vw, 60px)",
+        background: "var(--bg)",
+        borderTop: "1px solid var(--hairline)",
+        padding: "44px clamp(20px, 5vw, 60px) calc(108px + env(safe-area-inset-bottom, 0px))",
         textAlign: "center",
       }}
     >
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-        <div style={{ display: "flex", justifyContent: "center", gap: "20px", marginBottom: "20px" }}>
+        <div style={{ display: "flex", justifyContent: "center", gap: "12px", marginBottom: "20px" }}>
           {socials.map(s => (
-            <a
+            <motion.a
               key={s.label}
+              whileTap={{ scale: 0.97 }}
+              transition={springPress}
+              onClick={() => triggerHapticTick()}
               href={s.href}
               target={s.href.startsWith("mailto") ? undefined : "_blank"}
               rel="noopener noreferrer"
               aria-label={s.label}
               style={{
-                color: "#717171",
+                width: "44px",
+                height: "44px",
+                borderRadius: "var(--radius-pill)",
+                background: "var(--surface)",
+                border: "1px solid var(--hairline)",
+                color: "var(--text-secondary)",
                 textDecoration: "none",
-                transition: "color 0.2s",
-                display: "flex",
+                display: "inline-flex",
                 alignItems: "center",
+                justifyContent: "center",
+                boxShadow: "var(--shadow-sm)",
               }}
-              onMouseEnter={e => (e.currentTarget.style.color = "#B8935A")}
-              onMouseLeave={e => (e.currentTarget.style.color = "#717171")}
             >
               {s.icon}
-            </a>
+            </motion.a>
           ))}
         </div>
         <p
           style={{
-            fontFamily: "'DM Sans', sans-serif",
+            fontFamily: "var(--font-sans)",
             fontSize: "12px",
-            color: "#717171",
+            color: "var(--text-tertiary)",
             margin: 0,
           }}
         >

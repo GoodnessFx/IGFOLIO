@@ -1,24 +1,20 @@
 import { useState, useRef } from "react";
 import { motion, useInView } from "motion/react";
 import emailjs from "@emailjs/browser";
-
-const reveal = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.25, 0.1, 0.25, 1] } },
-};
+import { cardRevealVariants, springPress, triggerHapticTick } from "../lib/motion";
 
 const inputStyle: React.CSSProperties = {
-  fontFamily: "'DM Sans', sans-serif",
+  fontFamily: "var(--font-sans)",
   fontSize: "15px",
-  color: "#141414",
-  background: "#FFFFFF",
-  border: "1px solid #E5E1DA",
-  borderRadius: "8px",
+  color: "var(--text-primary)",
+  background: "var(--surface-raised)",
+  border: "1px solid var(--hairline)",
+  borderRadius: "var(--radius-sm)",
   padding: "12px 16px",
+  minHeight: "48px",
   width: "100%",
-  outline: "none",
-  transition: "border-color 0.2s",
   boxSizing: "border-box",
+  transition: "border-color 0.2s, background 0.2s",
 };
 
 export function Contact() {
@@ -33,8 +29,7 @@ export function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const submitForm = async () => {
     setLoading(true);
     setError(false);
     try {
@@ -52,12 +47,18 @@ export function Contact() {
     }
   };
 
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    triggerHapticTick();
+    await submitForm();
+  };
+
   return (
     <section
       id="contact"
       style={{
-        background: "#F4F1EC",
-        padding: "100px clamp(20px, 5vw, 60px)",
+        background: "var(--surface-raised)",
+        padding: "96px clamp(20px, 5vw, 60px)",
       }}
     >
       <div
@@ -71,13 +72,14 @@ export function Contact() {
         {/* Left */}
         <div>
           <motion.div
+            custom={0}
             initial="hidden"
             animate={inView ? "show" : "hidden"}
-            variants={reveal}
+            variants={cardRevealVariants}
             style={{
-              fontFamily: "'DM Mono', monospace",
+              fontFamily: "var(--font-mono)",
               fontSize: "11px",
-              color: "#B8935A",
+              color: "var(--accent-ink)",
               letterSpacing: "0.15em",
               textTransform: "uppercase",
               marginBottom: "16px",
@@ -87,14 +89,14 @@ export function Contact() {
           </motion.div>
 
           <motion.h2
+            custom={1}
             initial="hidden"
             animate={inView ? "show" : "hidden"}
-            variants={reveal}
-            transition={{ delay: 0.08 }}
+            variants={cardRevealVariants}
             style={{
-              fontFamily: "'Cormorant Garamond', serif",
+              fontFamily: "var(--font-display)",
               fontSize: "clamp(32px, 4vw, 48px)",
-              color: "#141414",
+              color: "var(--text-primary)",
               fontWeight: 400,
               lineHeight: 1.15,
               letterSpacing: "-0.02em",
@@ -105,14 +107,14 @@ export function Contact() {
           </motion.h2>
 
           <motion.p
+            custom={2}
             initial="hidden"
             animate={inView ? "show" : "hidden"}
-            variants={reveal}
-            transition={{ delay: 0.16 }}
+            variants={cardRevealVariants}
             style={{
-              fontFamily: "'DM Sans', sans-serif",
+              fontFamily: "var(--font-sans)",
               fontSize: "16px",
-              color: "#717171",
+              color: "var(--text-secondary)",
               lineHeight: 1.75,
               marginBottom: "36px",
             }}
@@ -121,49 +123,53 @@ export function Contact() {
           </motion.p>
 
           <motion.div
+            custom={3}
             initial="hidden"
             animate={inView ? "show" : "hidden"}
-            variants={reveal}
-            transition={{ delay: 0.24 }}
-            style={{ display: "flex", flexDirection: "column", gap: "14px" }}
+            variants={cardRevealVariants}
+            style={{ display: "flex", flexDirection: "column", gap: "12px" }}
           >
-            <a
-              href="#"
-              onClick={e => { e.preventDefault(); document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }); }}
+            <motion.a
+              whileTap={{ scale: 0.97 }}
+              transition={springPress}
+              href="#contact"
+              onClick={e => {
+                e.preventDefault();
+                triggerHapticTick();
+                document.getElementById("contact-name")?.focus();
+              }}
               style={{
-                fontFamily: "'DM Sans', sans-serif",
+                fontFamily: "var(--font-sans)",
                 fontSize: "15px",
                 fontWeight: 500,
-                background: "#B8935A",
+                background: "var(--accent)",
                 color: "#FFFFFF",
                 border: "none",
-                borderRadius: "8px",
-                padding: "13px 24px",
+                borderRadius: "var(--radius-control)",
+                padding: "0 24px",
+                minHeight: "48px",
                 textDecoration: "none",
-                display: "inline-block",
-                transition: "opacity 0.2s",
+                display: "inline-flex",
+                alignItems: "center",
                 width: "fit-content",
+                boxShadow: "var(--shadow-sm)",
               }}
-              onMouseEnter={e => (e.currentTarget.style.opacity = "0.87")}
-              onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
             >
               Book a Free Call →
-            </a>
+            </motion.a>
 
             <a
               href="mailto:goodnessiyamah1@gmail.com"
               style={{
-                fontFamily: "'DM Sans', sans-serif",
+                fontFamily: "var(--font-sans)",
                 fontSize: "14px",
-                color: "#717171",
+                color: "var(--text-secondary)",
                 textDecoration: "none",
-                display: "flex",
+                display: "inline-flex",
                 alignItems: "center",
+                minHeight: "44px",
                 gap: "6px",
-                transition: "color 0.2s",
               }}
-              onMouseEnter={e => (e.currentTarget.style.color = "#141414")}
-              onMouseLeave={e => (e.currentTarget.style.color = "#717171")}
             >
               goodnessiyamah1@gmail.com →
             </a>
@@ -173,135 +179,201 @@ export function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               style={{
-                fontFamily: "'DM Sans', sans-serif",
+                fontFamily: "var(--font-sans)",
                 fontSize: "14px",
-                color: "#717171",
+                color: "var(--text-secondary)",
                 textDecoration: "none",
-                transition: "color 0.2s",
+                display: "inline-flex",
+                alignItems: "center",
+                minHeight: "44px",
               }}
-              onMouseEnter={e => (e.currentTarget.style.color = "#141414")}
-              onMouseLeave={e => (e.currentTarget.style.color = "#717171")}
             >
               LinkedIn →
             </a>
           </motion.div>
         </div>
 
-        {/* Right — Form */}
+        {/* Right — Matte Form Card */}
         <motion.div
+          custom={1}
           initial="hidden"
           animate={inView ? "show" : "hidden"}
-          variants={reveal}
-          transition={{ delay: 0.12 }}
+          variants={cardRevealVariants}
           style={{
-            background: "#FFFFFF",
-            borderRadius: "16px",
+            background: "var(--surface)",
+            borderRadius: "var(--radius-card)",
             padding: "clamp(24px, 4vw, 40px)",
-            boxShadow: "0 2px 24px rgba(0,0,0,0.07)",
-            border: "1px solid #E5E1DA",
+            boxShadow: "var(--shadow-md)",
+            border: "1px solid var(--hairline)",
           }}
         >
           {submitted ? (
             <div style={{ textAlign: "center", padding: "40px 20px" }}>
               <p
                 style={{
-                  fontFamily: "'Cormorant Garamond', serif",
-                  fontSize: "22px",
-                  color: "#B8935A",
+                  fontFamily: "var(--font-display)",
+                  fontSize: "24px",
+                  color: "var(--accent-ink)",
                   lineHeight: 1.5,
-                  margin: 0,
+                  margin: "0 0 16px",
                 }}
               >
                 Message received. I'll respond within 12 hours.
               </p>
+              <motion.button
+                whileTap={{ scale: 0.97 }}
+                transition={springPress}
+                type="button"
+                onClick={() => {
+                  triggerHapticTick();
+                  setSubmitted(false);
+                  setName("");
+                  setClinic("");
+                  setEmail("");
+                  setMessage("");
+                }}
+                style={{
+                  fontFamily: "var(--font-sans)",
+                  fontSize: "13px",
+                  fontWeight: 500,
+                  color: "var(--text-primary)",
+                  background: "var(--surface-raised)",
+                  border: "1px solid var(--hairline)",
+                  borderRadius: "var(--radius-pill)",
+                  padding: "0 20px",
+                  minHeight: "44px",
+                  cursor: "pointer",
+                }}
+              >
+                Send Another Message
+              </motion.button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
               <div>
+                <label htmlFor="contact-name" className="sr-only">Your Name</label>
                 <input
+                  id="contact-name"
                   type="text"
                   placeholder="Your Name"
                   value={name}
                   onChange={e => setName(e.target.value)}
                   required
                   style={inputStyle}
-                  onFocus={e => (e.currentTarget.style.borderColor = "#B8935A")}
-                  onBlur={e => (e.currentTarget.style.borderColor = "#E5E1DA")}
                 />
               </div>
 
               <div>
+                <label htmlFor="contact-clinic" className="sr-only">Clinic Name</label>
                 <input
+                  id="contact-clinic"
                   type="text"
                   placeholder="Clinic Name"
                   value={clinic}
                   onChange={e => setClinic(e.target.value)}
                   style={inputStyle}
-                  onFocus={e => (e.currentTarget.style.borderColor = "#B8935A")}
-                  onBlur={e => (e.currentTarget.style.borderColor = "#E5E1DA")}
                 />
               </div>
 
               <div>
+                <label htmlFor="contact-email" className="sr-only">Email Address</label>
                 <input
+                  id="contact-email"
                   type="email"
                   placeholder="Email Address"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   required
                   style={inputStyle}
-                  onFocus={e => (e.currentTarget.style.borderColor = "#B8935A")}
-                  onBlur={e => (e.currentTarget.style.borderColor = "#E5E1DA")}
                 />
               </div>
 
               <div>
+                <label htmlFor="contact-message" className="sr-only">What do you need?</label>
                 <textarea
+                  id="contact-message"
                   placeholder="What do you need?"
                   value={message}
                   onChange={e => setMessage(e.target.value)}
                   required
                   rows={5}
                   style={{ ...inputStyle, resize: "vertical", minHeight: "120px" }}
-                  onFocus={e => (e.currentTarget.style.borderColor = "#B8935A")}
-                  onBlur={e => (e.currentTarget.style.borderColor = "#E5E1DA")}
                 />
               </div>
 
               {error && (
-                <p
+                <div
+                  role="alert"
                   style={{
-                    fontFamily: "'DM Sans', sans-serif",
-                    fontSize: "13px",
-                    color: "#c0392b",
-                    margin: 0,
+                    background: "var(--danger-soft)",
+                    borderRadius: "var(--radius-sm)",
+                    padding: "12px 14px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "12px",
+                    flexWrap: "wrap",
                   }}
                 >
-                  Something went wrong. Please email me directly at goodnessiyamah1@gmail.com
-                </p>
+                  <p
+                    style={{
+                      fontFamily: "var(--font-sans)",
+                      fontSize: "13px",
+                      color: "var(--danger)",
+                      margin: 0,
+                    }}
+                  >
+                    Couldn't send right now. Please try again or email goodnessiyamah1@gmail.com.
+                  </p>
+                  <motion.button
+                    whileTap={{ scale: 0.97 }}
+                    transition={springPress}
+                    type="button"
+                    onClick={() => {
+                      triggerHapticTick();
+                      submitForm();
+                    }}
+                    style={{
+                      fontFamily: "var(--font-sans)",
+                      fontSize: "12px",
+                      fontWeight: 600,
+                      color: "var(--danger)",
+                      background: "var(--surface)",
+                      border: "1px solid var(--danger)",
+                      borderRadius: "var(--radius-pill)",
+                      padding: "0 14px",
+                      minHeight: "36px",
+                      cursor: "pointer",
+                    }}
+                  >
+                    Retry
+                  </motion.button>
+                </div>
               )}
 
-              <button
+              <motion.button
+                whileTap={{ scale: 0.97 }}
+                transition={springPress}
                 type="submit"
                 disabled={loading}
                 style={{
-                  fontFamily: "'DM Sans', sans-serif",
+                  fontFamily: "var(--font-sans)",
                   fontSize: "15px",
                   fontWeight: 500,
-                  background: loading ? "#c8a87a" : "#B8935A",
+                  background: "var(--accent)",
+                  opacity: loading ? 0.7 : 1,
                   color: "#FFFFFF",
                   border: "none",
-                  borderRadius: "8px",
-                  padding: "14px",
+                  borderRadius: "var(--radius-control)",
+                  minHeight: "48px",
+                  padding: "0 20px",
                   cursor: loading ? "not-allowed" : "pointer",
-                  transition: "opacity 0.2s",
                   width: "100%",
+                  boxShadow: "var(--shadow-sm)",
                 }}
-                onMouseEnter={e => { if (!loading) e.currentTarget.style.opacity = "0.87"; }}
-                onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
               >
                 {loading ? "Sending..." : "Send Message →"}
-              </button>
+              </motion.button>
             </form>
           )}
         </motion.div>
