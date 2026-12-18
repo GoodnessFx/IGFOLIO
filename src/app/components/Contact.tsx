@@ -119,7 +119,7 @@ export function Contact() {
               marginBottom: "36px",
             }}
           >
-            Have a protocol to audit, an AI automation to build, or a software product to ship? Tell me what you're working on and I'll reply within 12 hours.
+            Have a protocol to audit, a website or mobile app to build, or an AI automation in mind? Tell me what you're working on and I'll reply within 12 hours.
           </motion.p>
 
           <motion.div

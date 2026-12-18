@@ -1,4 +1,5 @@
-import { Github, Linkedin, Twitter, Mail } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
+import { XIcon } from "./XIcon";
 import { motion } from "motion/react";
 import { springPress, triggerHapticTick } from "../lib/motion";
 
@@ -6,7 +7,7 @@ export function Footer() {
   const socials = [
     { icon: <Github size={18} />, href: "https://github.com/GoodnessFx", label: "GitHub" },
     { icon: <Linkedin size={18} />, href: "https://linkedin.com/in/goodnessiyamah", label: "LinkedIn" },
-    { icon: <Twitter size={18} />, href: "https://x.com/IGoodnessIyamah", label: "X/Twitter" },
+    { icon: <XIcon size={16} />, href: "https://x.com/IGoodnessIyamah", label: "X" },
     { icon: <Mail size={18} />, href: "mailto:goodnessiyamah1@gmail.com", label: "Email" },
   ];
 
@@ -57,7 +58,7 @@ export function Footer() {
             margin: 0,
           }}
         >
-          © 2026 Goodness Iyamah — Blockchain Auditor &amp; Software Engineer
+          © 2026 Goodness Iyamah · Blockchain Auditor &amp; Software Engineer
         </p>
       </div>
     </footer>

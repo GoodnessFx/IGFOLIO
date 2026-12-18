@@ -3,15 +3,12 @@ import { MotionConfig } from "motion/react";
 import { WifiOff } from "lucide-react";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
-import { TrustBar } from "./components/TrustBar";
 import { Footer } from "./components/Footer";
 
 const ProblemSection = lazy(() => import("./components/ProblemSection").then(m => ({ default: m.ProblemSection })));
 const Services = lazy(() => import("./components/Services").then(m => ({ default: m.Services })));
 const Projects = lazy(() => import("./components/Projects").then(m => ({ default: m.Projects })));
 const About = lazy(() => import("./components/About").then(m => ({ default: m.About })));
-const Testimonial = lazy(() => import("./components/Testimonial").then(m => ({ default: m.Testimonial })));
-const Process = lazy(() => import("./components/Process").then(m => ({ default: m.Process })));
 const Contact = lazy(() => import("./components/Contact").then(m => ({ default: m.Contact })));
 
 function SectionFallback() {
@@ -152,7 +149,7 @@ export default function App() {
             }}
           >
             <WifiOff size={14} style={{ color: "var(--accent-ink)" }} />
-            <span>You're offline — browsing cached portfolio.</span>
+            <span>You're offline. Browsing cached portfolio.</span>
           </div>
         )}
 
@@ -160,7 +157,6 @@ export default function App() {
 
         <main style={{ position: "relative", zIndex: 1 }}>
           <Hero />
-          <TrustBar />
           <Suspense fallback={<SectionFallback />}>
             <ProblemSection />
           </Suspense>
@@ -172,12 +168,6 @@ export default function App() {
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
             <About />
-          </Suspense>
-          <Suspense fallback={<SectionFallback />}>
-            <Testimonial />
-          </Suspense>
-          <Suspense fallback={<SectionFallback />}>
-            <Process />
           </Suspense>
           <Suspense fallback={<SectionFallback />}>
             <Contact />

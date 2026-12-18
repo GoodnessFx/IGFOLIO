@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
-import { Github, Linkedin, Twitter, Mail } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
+import { XIcon } from "./XIcon";
 import { cardRevealVariants, springPress, triggerHapticTick } from "../lib/motion";
 
 export function About() {
@@ -19,8 +20,8 @@ export function About() {
       href: "https://linkedin.com/in/goodnessiyamah",
     },
     {
-      label: "X / Twitter",
-      icon: <Twitter size={14} />,
+      label: "X",
+      icon: <XIcon size={13} />,
       href: "https://x.com/IGoodnessIyamah",
     },
     {
@@ -142,7 +143,7 @@ export function About() {
               fontWeight: 400,
             }}
           >
-            "I'm Goodness — a Blockchain Auditor and Software Engineer who builds resilient systems, AI tools, and automations."
+            "I'm Goodness, a Blockchain Auditor and Software Engineer who builds websites, mobile apps, AI tools, and automations."
           </motion.p>
 
           <motion.div
@@ -160,7 +161,7 @@ export function About() {
                 marginBottom: "16px",
               }}
             >
-              I audit smart contracts and decentralized protocols to catch critical vulnerabilities early, and I engineer full-stack software alongside AI-powered tools and automations that turn complex workflows into reliable products.
+              I audit smart contracts and decentralized protocols to catch critical vulnerabilities early, and I build fast websites, mobile apps, and AI-powered tools and automations that turn complex workflows into reliable products.
             </p>
             <p
               style={{
@@ -171,7 +172,7 @@ export function About() {
                 marginBottom: "16px",
               }}
             >
-              Based in Nigeria and working with founders, security teams, and startups across the US, UAE, and Europe. I'm timezone-flexible, respond within hours, and own the work end-to-end.
+              Based in Nigeria and working with founders, security teams, and startups across the US, UAE, and Europe. I'm timezone-flexible, respond within hours, and own the work from start to finish.
             </p>
             <p
               style={{
@@ -182,7 +183,7 @@ export function About() {
                 marginBottom: "32px",
               }}
             >
-              Whether you need a protocol audited, an AI automation built, or a product shipped from scratch, you get an engineer who thinks about security, speed, and scale.
+              Whether you need a protocol audited, a website or mobile app shipped, or an AI automation built, you get an engineer focused on security, speed, and scale.
             </p>
           </motion.div>
 
@@ -202,7 +203,7 @@ export function About() {
               }}
             >
               AVAILABLE FOR:{" "}
-              <span style={{ color: "var(--text-secondary)" }}>Contract · Full-time retainer · One-off projects</span>
+              <span style={{ color: "var(--text-secondary)" }}>Contract · Full-time retainer · Custom builds</span>
             </div>
             <div
               style={{

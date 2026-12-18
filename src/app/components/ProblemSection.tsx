@@ -126,7 +126,7 @@ export function ProblemSection() {
               margin: "0 auto",
             }}
           >
-            Security gaps, manual bottlenecks, and brittle code cost more than time — they cost trust and momentum.
+            Security gaps, manual bottlenecks, and brittle code cost more than time. They cost trust and momentum.
           </motion.p>
         </div>
 

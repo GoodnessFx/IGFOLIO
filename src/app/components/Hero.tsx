@@ -152,7 +152,7 @@ function BrowserMockup() {
               margin: "0 auto 18px",
             }}
           >
-            Smart contract audits, AI developer tools, and automated workflows
+            Smart contract audits, websites, mobile apps, and AI automations
           </div>
           <span
             style={{
@@ -206,8 +206,8 @@ function BrowserMockup() {
         >
           {[
             { name: "Audits", desc: "Solidity & Invariants", sym: "◈" },
-            { name: "AI Tools", desc: "Agents & Workflows", sym: "✦" },
-            { name: "Software", desc: "Full-Stack Systems", sym: "◆" },
+            { name: "Web & Mobile", desc: "Sites & Mobile Apps", sym: "◆" },
+            { name: "AI Tools", desc: "Agents & Automations", sym: "✦" },
           ].map(s => (
             <div
               key={s.name}
@@ -295,7 +295,7 @@ export function Hero() {
               letterSpacing: "-0.02em",
             }}
           >
-            Securing Protocols. Building AI Tools &amp; Automations.
+            Securing Protocols. Building Websites, Mobile Apps &amp; AI Tools.
           </motion.h1>
 
           <motion.p
@@ -312,7 +312,7 @@ export function Hero() {
               marginBottom: "32px",
             }}
           >
-            I'm a Blockchain Auditor and Software Engineer — I uncover smart contract vulnerabilities before launch and build AI-powered tools and automations that save teams hundreds of hours.
+            I'm a Blockchain Auditor and Software Engineer. I audit smart contracts for security vulnerabilities, build fast websites and mobile apps, and create AI tools and automations that save teams hundreds of hours.
           </motion.p>
 
           <motion.div
@@ -388,9 +388,9 @@ export function Hero() {
             }}
           >
             {[
-              "✓ Smart contract security & invariants",
-              "✓ AI tools & workflow automations",
-              "✓ Production full-stack software",
+              "✓ Smart contract security audits",
+              "✓ Websites, mobile apps & AI tools",
+              "✓ Custom workflow automations",
             ].map((item, i) => (
               <span key={i} style={{ display: "flex", alignItems: "center" }}>
                 {i > 0 && (

@@ -152,24 +152,24 @@ export function Services() {
       category: "Security",
       title: "Blockchain & Smart Contract Audits",
       description:
-        "Deep manual line-by-line review, invariant & fuzz testing, and actionable remediation reports to secure Solidity protocols before mainnet.",
+        "Deep manual line-by-line review, invariant and fuzz testing, and actionable remediation reports to secure Solidity protocols before mainnet.",
       tags: ["Solidity", "Foundry Fuzzing", "Threat Modeling", "Audit Reports"],
     },
     {
       indexLabel: "02",
+      category: "Web & Mobile",
+      title: "Websites & Mobile Apps",
+      description:
+        "High-converting websites, cross-platform mobile apps, and Web3 frontends engineered with React, Next.js, and React Native for speed and reliability.",
+      tags: ["Websites", "Mobile Apps", "React / Next.js", "TypeScript"],
+    },
+    {
+      indexLabel: "03",
       category: "AI Automation",
       title: "AI Tools & Workflow Automations",
       description:
         "Custom AI agents, internal developer tools, and automated pipelines using Claude, OpenAI, and Playwright to eliminate manual bottlenecks.",
-      tags: ["Claude API", "AI Agents", "Playwright", "Node.js / TypeScript"],
-    },
-    {
-      indexLabel: "03",
-      category: "Engineering",
-      title: "Full-Stack Software Engineering",
-      description:
-        "Production web applications, dashboards, and Web3 frontends engineered with TypeScript, React, and Next.js for speed and reliability.",
-      tags: ["React / Next.js", "TypeScript", "Viem / Wagmi", "PostgreSQL"],
+      tags: ["Claude API", "AI Agents", "Playwright", "Node.js"],
     },
   ];
 
@@ -213,7 +213,7 @@ export function Services() {
               letterSpacing: "-0.01em",
             }}
           >
-            Security, Software &amp; AI Automation
+            Audits, Websites, Mobile Apps &amp; AI Automation
           </motion.h2>
         </div>
 
