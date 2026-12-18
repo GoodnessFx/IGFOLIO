@@ -75,7 +75,7 @@ export function Testimonial() {
               marginBottom: "28px",
             }}
           >
-            — Dr. [Name], Aesthetic Clinic Owner, [City]
+            — Founder & Engineering Lead, Client References Available
           </p>
 
           <motion.a

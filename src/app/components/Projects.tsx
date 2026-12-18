@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, useInView, AnimatePresence, type PanInfo } from "motion/react";
 import { ExternalLink, Github, X, Sparkles, ArrowUpRight } from "lucide-react";
-import { projects, palettes, type Category, type Project } from "../data/projects";
+import { projects, palettes, type Project } from "../data/projects";
 import {
   cardRevealVariants,
   springDefault,
@@ -531,15 +531,29 @@ function ProjectDetailSheet({
   );
 }
 
-const TABS: { label: string; value: Category }[] = [
+type FilterTab = "all" | "web-apps" | "ai-agents" | "web3";
+
+const TABS: { label: string; value: FilterTab }[] = [
   { label: "All", value: "all" },
-  { label: "Clinic Websites", value: "clinic-websites" },
-  { label: "Landing Pages", value: "landing-pages" },
+  { label: "AI & Agents", value: "ai-agents" },
+  { label: "Web3 & DeFi", value: "web3" },
   { label: "Web Apps", value: "web-apps" },
 ];
 
+function matchesFilter(project: Project, tab: FilterTab): boolean {
+  if (tab === "all" || tab === "web-apps") return true;
+  const hay = `${project.type} ${project.tags.join(" ")}`.toLowerCase();
+  if (tab === "ai-agents") {
+    return hay.includes("ai") || hay.includes("gpt") || hay.includes("claude") || hay.includes("langgraph");
+  }
+  if (tab === "web3") {
+    return hay.includes("solidity") || hay.includes("blockchain") || hay.includes("on-chain") || hay.includes("zk") || hay.includes("smart contract") || hay.includes("polygon");
+  }
+  return true;
+}
+
 export function Projects() {
-  const [active, setActive] = useState<Category>("all");
+  const [active, setActive] = useState<FilterTab>("all");
   const [showAll, setShowAll] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const headingRef = useRef<HTMLDivElement>(null);
@@ -548,10 +562,7 @@ export function Projects() {
   const featured = projects.filter(p => p.featured);
   const standard = projects.filter(p => !p.featured);
 
-  const filteredStandard =
-    active === "all"
-      ? standard
-      : standard.filter(p => p.category === active);
+  const filteredStandard = standard.filter(p => matchesFilter(p, active));
 
   const visibleStandard = showAll ? filteredStandard : filteredStandard.slice(0, 6);
 
@@ -598,7 +609,7 @@ export function Projects() {
               marginBottom: "28px",
             }}
           >
-            Sites Built to Book
+            Products & Protocols Shipped
           </motion.h2>
 
           {/* Filter pills */}
@@ -666,7 +677,7 @@ export function Projects() {
         </div>
 
         {/* Featured projects */}
-        {(active === "all" || active === "web-apps") && (
+        {(active === "all" || active === "web-apps" || active === "web3") && (
           <div
             style={{
               display: "grid",

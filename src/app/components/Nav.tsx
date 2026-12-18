@@ -189,7 +189,7 @@ export function Nav() {
                   marginTop: "2px",
                 }}
               >
-                Med Spa Web Studio · Available
+                Full-Stack · AI & Web3 Engineer · Available
               </span>
             )}
           </motion.button>
@@ -215,7 +215,7 @@ export function Nav() {
                 gap: "6px",
               }}
             >
-              Book a Free Call
+              Get in Touch
             </motion.button>
 
             <motion.button

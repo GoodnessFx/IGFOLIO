@@ -53,7 +53,7 @@ function BrowserMockup() {
             textAlign: "center",
           }}
         >
-          lumeskin.com
+          gate-pass-sric.vercel.app
         </div>
       </div>
 
@@ -84,10 +84,10 @@ function BrowserMockup() {
               letterSpacing: "0.02em",
             }}
           >
-            LumeSkin
+            GoodnessFx
           </span>
           <div style={{ display: "flex", gap: "14px" }}>
-            {["Services", "About", "Results", "Book"].map(l => (
+            {["Work", "AI Agents", "Web3", "Contact"].map(l => (
               <span
                 key={l}
                 style={{
@@ -112,7 +112,7 @@ function BrowserMockup() {
               letterSpacing: "0.04em",
             }}
           >
-            Book Now
+            Launch App
           </span>
         </div>
 
@@ -128,12 +128,12 @@ function BrowserMockup() {
               marginBottom: "10px",
             }}
           >
-            Luxury Aesthetic Clinic · New York
+            Full-Stack · AI & Web3 Systems
           </div>
           <div
             style={{
               fontFamily: "var(--font-display)",
-              fontSize: "28px",
+              fontSize: "26px",
               color: "var(--text-primary)",
               lineHeight: 1.15,
               fontWeight: 400,
@@ -141,7 +141,7 @@ function BrowserMockup() {
               letterSpacing: "-0.01em",
             }}
           >
-            Reveal Your Best Skin
+            Products Built to Scale
           </div>
           <div
             style={{
@@ -152,7 +152,7 @@ function BrowserMockup() {
               margin: "0 auto 18px",
             }}
           >
-            Advanced aesthetic treatments, personalized for you
+            Autonomous AI agents, smart contracts, and high-speed web apps
           </div>
           <span
             style={{
@@ -166,7 +166,7 @@ function BrowserMockup() {
               display: "inline-block",
             }}
           >
-            Book a Free Consultation →
+            Explore Selected Work →
           </span>
         </div>
 
@@ -182,7 +182,7 @@ function BrowserMockup() {
             background: "rgba(255,255,255,0.65)",
           }}
         >
-          {[["500+", "Clients"], ["98%", "Satisfied"], ["10yr", "Experience"]].map(([val, lbl]) => (
+          {[["22+", "Shipped"], ["12k+", "On-Chain"], ["95+", "Lighthouse"]].map(([val, lbl]) => (
             <div key={lbl} style={{ textAlign: "center" }}>
               <div
                 className="tabular-nums"
@@ -205,9 +205,9 @@ function BrowserMockup() {
           }}
         >
           {[
-            { name: "Botox", desc: "Natural results", sym: "✦" },
-            { name: "Fillers", desc: "Volume & lift", sym: "◆" },
-            { name: "Laser", desc: "Clear & bright", sym: "◈" },
+            { name: "AI Agents", desc: "Claude & LangGraph", sym: "✦" },
+            { name: "Web3 Apps", desc: "Solidity & Viem", sym: "◆" },
+            { name: "Full-Stack", desc: "React & Next.js", sym: "◈" },
           ].map(s => (
             <div
               key={s.name}
@@ -278,7 +278,7 @@ export function Hero() {
               marginBottom: "20px",
             }}
           >
-            Web Developer for Med Spas & Clinics
+            Full-Stack, AI & Web3 Engineer
           </motion.div>
 
           <motion.h1
@@ -296,7 +296,7 @@ export function Hero() {
               letterSpacing: "-0.02em",
             }}
           >
-            Your Next Patient Is Already Searching.
+            Engineering Products That Ship & Scale.
           </motion.h1>
 
           <motion.p
@@ -313,7 +313,7 @@ export function Hero() {
               marginBottom: "32px",
             }}
           >
-            I build websites that turn visitors into booked consultations — built specifically for aesthetic clinics, med spas, and wellness centers.
+            I design and build production web applications, autonomous AI agents, and decentralized protocols — crafted for speed, reliability, and real-world impact.
           </motion.p>
 
           <motion.div
@@ -345,7 +345,7 @@ export function Hero() {
                 boxShadow: "var(--shadow-sm)",
               }}
             >
-              Book a Free Call →
+              Start a Project →
             </motion.button>
             <motion.button
               whileHover={{ y: -1 }}
@@ -389,8 +389,8 @@ export function Hero() {
             }}
           >
             {[
-              "✓ Clinics in US · UAE · Australia",
-              "✓ 48hr turnaround on landing pages",
+              "✓ Teams in US · UAE · Europe",
+              "✓ 22+ production apps shipped",
               "✓ Lighthouse 95+ on every build",
             ].map((item, i) => (
               <span key={i} style={{ display: "flex", alignItems: "center" }}>

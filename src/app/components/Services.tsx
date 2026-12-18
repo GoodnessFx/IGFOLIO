@@ -131,24 +131,24 @@ export function Services() {
   const services = [
     {
       icon: <Monitor size={22} />,
-      title: "Booking-First Clinic Website",
+      title: "Full-Stack Web Applications",
       description:
-        "A full custom website built around one goal — getting consultations booked. Mobile-first, fast-loading, and connected directly to your scheduling system.",
-      tags: ["Figma → Code", "Calendly / Acuity", "Mobile-first", "SEO-ready"],
+        "End-to-end React, Next.js, and Node.js products built for speed, clean UX, and production scale — from zero to launch.",
+      tags: ["React / Next.js", "TypeScript", "PostgreSQL", "Lighthouse 95+"],
     },
     {
       icon: <FileText size={22} />,
-      title: "High-Converting Treatment Landing Pages",
+      title: "Autonomous AI Agents & Workflows",
       description:
-        "Single-purpose pages for Botox, filler, laser, or any campaign. Built to run paid ads to and convert cold traffic into paying patients.",
-      tags: ["Meta Ads Ready", "Google Ads", "A/B Tested", "Fast turnaround"],
+        "Production AI systems powered by Claude, OpenAI, and LangGraph — from B2B outreach and WhatsApp assistants to multi-agent pipelines.",
+      tags: ["Claude API", "LangGraph", "Playwright", "BullMQ / Redis"],
     },
     {
       icon: <Gauge size={22} />,
-      title: "Website Rescue & Speed Audit",
+      title: "Web3 Protocols & Smart Contracts",
       description:
-        "Already have a website that isn't performing? I'll diagnose it, rebuild the slow parts, fix the booking flow, and turn it into something patients actually trust.",
-      tags: ["Core Web Vitals", "Lighthouse 90+", "CRO Focused"],
+        "Secure Solidity smart contracts, on-chain ticketing, ZK escrow, and real-time security scanners with seamless wallet UX.",
+      tags: ["Solidity", "Viem / Wagmi", "ERC-721", "Security Audits"],
     },
   ];
 
@@ -192,7 +192,7 @@ export function Services() {
               letterSpacing: "-0.01em",
             }}
           >
-            Three Ways I Fill Your Appointment Book
+            Three Pillars of What I Ship
           </motion.h2>
         </div>
 

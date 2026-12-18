@@ -98,27 +98,27 @@ export function Process() {
   const steps: Step[] = [
     {
       number: "01",
-      title: "Free Strategy Call",
+      title: "Discovery & Scope",
       description:
-        "We talk about your clinic, your patients, and what's not working. No pitch. Just clarity.",
+        "We align on your product goals, technical constraints, and timeline. No fluff. Just clarity.",
     },
     {
       number: "02",
-      title: "Research & Design",
+      title: "Architecture & UI",
       description:
-        "I study your market, your competitors, and your ideal patient — then design a site around them.",
+        "I design the system architecture, data models, and crisp interface before writing production code.",
     },
     {
       number: "03",
-      title: "Build & Review",
+      title: "Build & Iterate",
       description:
-        "Full build, typically 7–14 days. You see it before it goes live. Revisions included.",
+        "Rapid, clean implementation with live staging previews so you can test every flow early.",
     },
     {
       number: "04",
-      title: "Launch & You Get Bookings",
+      title: "Launch & Scale",
       description:
-        "We go live. I monitor the first 30 days. You focus on your patients.",
+        "We ship to production with monitoring, performance tuning, and post-launch support.",
     },
   ];
 
@@ -162,7 +162,7 @@ export function Process() {
               letterSpacing: "-0.01em",
             }}
           >
-            From Discovery to a Site That Books
+            From Idea to Production Shipped
           </motion.h2>
         </div>
 
@@ -195,7 +195,7 @@ export function Process() {
               boxShadow: "var(--shadow-sm)",
             }}
           >
-            Start With a Free Call →
+            Start a Conversation →
           </motion.button>
         </div>
       </div>

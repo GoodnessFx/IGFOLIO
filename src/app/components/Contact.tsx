@@ -103,7 +103,7 @@ export function Contact() {
               marginBottom: "20px",
             }}
           >
-            Let's Fill Your Appointment Book.
+            Let's Build Something Great.
           </motion.h2>
 
           <motion.p
@@ -119,7 +119,7 @@ export function Contact() {
               marginBottom: "36px",
             }}
           >
-            Book a free 30-minute strategy call. I'll audit your current site (or lack of one) and tell you exactly what's costing you bookings.
+            Have a product, AI workflow, or Web3 app in mind? Tell me what you're building and I'll get back to you within 12 hours.
           </motion.p>
 
           <motion.div
@@ -155,7 +155,7 @@ export function Contact() {
                 boxShadow: "var(--shadow-sm)",
               }}
             >
-              Book a Free Call →
+              Start a Conversation →
             </motion.a>
 
             <a
@@ -264,11 +264,11 @@ export function Contact() {
               </div>
 
               <div>
-                <label htmlFor="contact-clinic" className="sr-only">Clinic Name</label>
+                <label htmlFor="contact-clinic" className="sr-only">Company or Project</label>
                 <input
                   id="contact-clinic"
                   type="text"
-                  placeholder="Clinic Name"
+                  placeholder="Company or Project Name"
                   value={clinic}
                   onChange={e => setClinic(e.target.value)}
                   style={inputStyle}

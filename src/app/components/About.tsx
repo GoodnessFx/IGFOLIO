@@ -142,7 +142,7 @@ export function About() {
               fontWeight: 400,
             }}
           >
-            "I'm Goodness — a web developer who stopped building generic sites and started building booking machines."
+            "I'm Goodness — a full-stack, AI, and Web3 engineer focused on shipping products that actually work in production."
           </motion.p>
 
           <motion.div
@@ -160,7 +160,7 @@ export function About() {
                 marginBottom: "16px",
               }}
             >
-              I study what makes patients trust a clinic online. I know which layouts convert cold traffic into consultations, which colors signal 'premium', and what first-time visitors need to see before they'll hand over their phone number.
+              Over the past 3 years I've shipped 22+ projects across AI agents, decentralized protocols, cross-border payments, and high-speed web apps — from on-chain ticketing and smart contract guardians to autonomous sales and trading systems.
             </p>
             <p
               style={{
@@ -171,7 +171,7 @@ export function About() {
                 marginBottom: "16px",
               }}
             >
-              I work with med spas and aesthetic clinics across the US, UAE, and Australia. I'm timezone-flexible, I respond within hours, and I don't disappear after launch.
+              Based in Nigeria and working with founders and teams across the US, UAE, and Europe. I'm timezone-flexible, respond within hours, and own the stack end-to-end.
             </p>
             <p
               style={{
@@ -182,7 +182,7 @@ export function About() {
                 marginBottom: "32px",
               }}
             >
-              You don't get a contractor. You get a partner who thinks about what your website needs six months from now.
+              You don't just get code. You get a product-minded engineer who thinks about architecture, UX, and scale six months ahead.
             </p>
           </motion.div>
 

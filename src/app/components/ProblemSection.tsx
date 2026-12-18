@@ -71,18 +71,18 @@ export function ProblemSection() {
   const problems = [
     {
       number: "01",
-      title: "It loads too slow.",
-      desc: "60% of patients leave if your site takes more than 3 seconds. Every second costs bookings.",
+      title: "Slow, fragile MVPs.",
+      desc: "60% of users bounce when a product feels sluggish or broken. Speed and polish are non-negotiable.",
     },
     {
       number: "02",
-      title: "There's no clear path to book.",
-      desc: "Visitors land, browse, and leave. No urgency. No obvious next step. No booking.",
+      title: "Disconnected AI & Web3 flows.",
+      desc: "Great models and smart contracts fail when the interface creates friction instead of clarity.",
     },
     {
       number: "03",
-      title: "It doesn't look like a place they'd trust with their face.",
-      desc: "Premium treatments need a premium first impression. If the site looks cheap, you look cheap.",
+      title: "Built to demo, not to scale.",
+      desc: "Hacked prototypes break under real traffic. Production systems need clean architecture from day one.",
     },
   ];
 
@@ -110,7 +110,7 @@ export function ProblemSection() {
               letterSpacing: "-0.01em",
             }}
           >
-            Most Clinic Websites Are Quietly Losing You Patients.
+            Most Products Fail Between Idea and Production.
           </motion.h2>
           <motion.p
             custom={1}
@@ -126,7 +126,7 @@ export function ProblemSection() {
               margin: "0 auto",
             }}
           >
-            It's not your treatments. It's not your prices. It's what happens in the 3 seconds after someone lands on your website.
+            It's not the vision. It's the execution gap — slow interfaces, brittle architecture, and flows that lose users before they convert.
           </motion.p>
         </div>
 
