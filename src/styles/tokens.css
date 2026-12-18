@@ -1,0 +1,88 @@
+:root {
+  /* Palette — Warm Paper White (Apple Light Theme) */
+  --bg: #FBFBFD;
+  --surface: #FFFFFF;
+  --surface-raised: #F5F5F7;
+  --surface-tint: #FAF7F2;
+
+  /* Text Hierarchy (WCAG AA compliant) */
+  --text-primary: #1D1D1F;
+  --text-secondary: #515154;
+  --text-tertiary: #6E6E73;
+
+  /* Brand & Semantic */
+  --accent: #B8935A;
+  --accent-ink: #7D5D2B;
+  --accent-soft: rgba(184, 147, 90, 0.12);
+  --accent-border: rgba(184, 147, 90, 0.35);
+  --danger: #C9302C;
+  --danger-soft: rgba(201, 48, 44, 0.08);
+  --hairline: rgba(0, 0, 0, 0.08);
+  --hairline-strong: rgba(0, 0, 0, 0.14);
+
+  /* Liquid Glass Tokens */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.84);
+  --glass-border-top: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.58);
+  --glass-outer-ring: rgba(0, 0, 0, 0.06);
+  --glass-blur: 24px;
+  --glass-sat: 160%;
+
+  /* 4px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radius Scale */
+  --radius-sm: 12px;
+  --radius-control: 22px;
+  --radius-card: 28px;
+  --radius-sheet: 36px;
+  --radius-pill: 9999px;
+
+  /* Typography */
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'DM Mono', ui-monospace, monospace;
+
+  /* Layered Soft Shadows */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.10), 0 6px 18px rgba(0, 0, 0, 0.05);
+  --shadow-glass: 0 14px 40px rgba(0, 0, 0, 0.10), 0 2px 10px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.92), inset 1px 0 0 rgba(255, 255, 255, 0.65);
+
+  /* Focus Ring */
+  --focus-ring: 0 0 0 3px rgba(184, 147, 90, 0.35);
+}
+
+.dark {
+  --bg: #0D0D0F;
+  --surface: #161618;
+  --surface-raised: #1F1F23;
+  --surface-tint: #141312;
+  --text-primary: #F5F5F7;
+  --text-secondary: #A1A1A6;
+  --text-tertiary: #8E8E93;
+  --accent: #D1AE74;
+  --accent-ink: #E6C792;
+  --accent-soft: rgba(209, 174, 116, 0.14);
+  --accent-border: rgba(209, 174, 116, 0.35);
+  --danger: #FF6961;
+  --danger-soft: rgba(255, 105, 97, 0.12);
+  --hairline: rgba(255, 255, 255, 0.09);
+  --hairline-strong: rgba(255, 255, 255, 0.16);
+  --glass-bg: rgba(28, 28, 32, 0.72);
+  --glass-bg-strong: rgba(34, 34, 38, 0.86);
+  --glass-border-top: rgba(255, 255, 255, 0.22);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-outer-ring: rgba(0, 0, 0, 0.35);
+  --shadow-glass: 0 14px 40px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}

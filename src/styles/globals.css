@@ -1,22 +1,77 @@
-:root {
-  --spa-bg: #FAFAF8;
-  --spa-surface: #FFFFFF;
-  --spa-surface-2: #F4F1EC;
-  --spa-dark: #141414;
-  --spa-gold: #B8935A;
-  --spa-gold-light: #E8D5B7;
-  --spa-text: #1A1A1A;
-  --spa-muted: #717171;
-  --spa-border: #E5E1DA;
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
 }
 
-html { scroll-behavior: smooth; }
-
 body {
-  background: var(--spa-bg);
-  color: var(--spa-text);
-  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible keyboard focus */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+/* Apple Liquid Glass surface */
+.liquid-glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-top);
+  border-left-color: var(--glass-border-top);
+  box-shadow: var(--shadow-glass), 0 0 0 0.5px var(--glass-outer-ring);
+}
+
+.liquid-glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-top);
+  border-left-color: var(--glass-border-top);
+  box-shadow: var(--shadow-glass), 0 0 0 0.5px var(--glass-outer-ring);
+}
+
+/* Subtle SVG displacement refraction on supporting Chromium/WebKit engines */
+@supports (backdrop-filter: url(#liquid-glass-refract)) {
+  .liquid-glass-refract {
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat)) url(#liquid-glass-refract);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  }
+}
+
+/* Ambient background glow for glass refraction */
+@keyframes ambient-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -18px, 0) scale(1.06);
+  }
+}
+
+.ambient-glow {
+  animation: ambient-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-glow.paused {
+  animation-play-state: paused;
 }
 
 @keyframes spa-float {
@@ -24,40 +79,69 @@ body {
   50% { transform: translateY(-6px); }
 }
 
-.spa-float { animation: spa-float 4s ease-in-out infinite; }
+.spa-float {
+  animation: spa-float 4.5s ease-in-out infinite;
+}
 
+/* Shimmer loading skeleton */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-raised) 25%,
+    rgba(255, 255, 255, 0.9) 50%,
+    var(--surface-raised) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+/* Responsive Grids */
 .spa-hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(40px, 6vw, 80px);
+  gap: clamp(36px, 6vw, 72px);
   align-items: center;
 }
 
 .spa-about-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(40px, 7vw, 80px);
+  gap: clamp(36px, 7vw, 72px);
   align-items: start;
 }
 
 .spa-contact-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(40px, 6vw, 80px);
+  gap: clamp(36px, 6vw, 72px);
   align-items: start;
 }
 
 .spa-process-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px;
+  gap: var(--space-8);
   position: relative;
-  margin-bottom: 56px;
+  margin-bottom: var(--space-12);
 }
 
 @media (min-width: 768px) {
-  .spa-hero-grid { grid-template-columns: 1fr 1fr; }
+  .spa-hero-grid { grid-template-columns: 1.05fr 0.95fr; }
   .spa-about-grid { grid-template-columns: 300px 1fr; }
   .spa-contact-grid { grid-template-columns: 1fr 1fr; }
   .spa-process-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ambient-glow,
+  .spa-float,
+  .shimmer-skeleton {
+    animation: none !important;
+  }
 }
