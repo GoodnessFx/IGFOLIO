@@ -29,16 +29,45 @@ export function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState(false);
 
+  const mailtoHref = `mailto:goodnessiyamah1@gmail.com?subject=${encodeURIComponent(
+    `Portfolio Inquiry from ${name || "Visitor"}`
+  )}&body=${encodeURIComponent(
+    `Name: ${name}\nCompany/Project: ${clinic || "N/A"}\nEmail: ${email}\n\n${message}`
+  )}`;
+
   const submitForm = async () => {
     setLoading(true);
     setError(false);
     try {
-      await emailjs.send(
-        "YOUR_SERVICE_ID",
-        "YOUR_TEMPLATE_ID",
-        { name, clinic, email, message },
-        "YOUR_PUBLIC_KEY"
-      );
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+      if (serviceId && templateId && publicKey) {
+        await emailjs.send(
+          serviceId,
+          templateId,
+          { name, clinic, email, message },
+          publicKey
+        );
+      } else {
+        const res = await fetch("https://formsubmit.co/ajax/goodnessiyamah1@gmail.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            name,
+            company: clinic || "Not specified",
+            email,
+            message,
+            _subject: `Portfolio Message from ${name}`,
+            _template: "table",
+          }),
+        });
+        if (!res.ok) throw new Error("Form submission failed");
+      }
       setSubmitted(true);
     } catch {
       setError(true);
@@ -325,29 +354,50 @@ export function Contact() {
                   >
                     Couldn't send right now. Please try again or email goodnessiyamah1@gmail.com.
                   </p>
-                  <motion.button
-                    whileTap={{ scale: 0.97 }}
-                    transition={springPress}
-                    type="button"
-                    onClick={() => {
-                      triggerHapticTick();
-                      submitForm();
-                    }}
-                    style={{
-                      fontFamily: "var(--font-sans)",
-                      fontSize: "12px",
-                      fontWeight: 600,
-                      color: "var(--danger)",
-                      background: "var(--surface)",
-                      border: "1px solid var(--danger)",
-                      borderRadius: "var(--radius-pill)",
-                      padding: "0 14px",
-                      minHeight: "36px",
-                      cursor: "pointer",
-                    }}
-                  >
-                    Retry
-                  </motion.button>
+                  <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                    <motion.button
+                      whileTap={{ scale: 0.97 }}
+                      transition={springPress}
+                      type="button"
+                      onClick={() => {
+                        triggerHapticTick();
+                        submitForm();
+                      }}
+                      style={{
+                        fontFamily: "var(--font-sans)",
+                        fontSize: "12px",
+                        fontWeight: 600,
+                        color: "var(--danger)",
+                        background: "var(--surface)",
+                        border: "1px solid var(--danger)",
+                        borderRadius: "var(--radius-pill)",
+                        padding: "0 14px",
+                        minHeight: "36px",
+                        cursor: "pointer",
+                      }}
+                    >
+                      Retry
+                    </motion.button>
+                    <a
+                      href={mailtoHref}
+                      style={{
+                        fontFamily: "var(--font-sans)",
+                        fontSize: "12px",
+                        fontWeight: 600,
+                        color: "var(--text-primary)",
+                        background: "var(--surface)",
+                        border: "1px solid var(--hairline-strong)",
+                        borderRadius: "var(--radius-pill)",
+                        padding: "0 14px",
+                        minHeight: "36px",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        textDecoration: "none",
+                      }}
+                    >
+                      Open Email App
+                    </a>
+                  </div>
                 </div>
               )}
 
