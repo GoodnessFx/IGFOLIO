@@ -104,30 +104,30 @@ textarea:focus-visible,
 .spa-hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(36px, 6vw, 72px);
+  gap: clamp(28px, 4vw, 52px);
   align-items: center;
 }
 
 .spa-about-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(36px, 7vw, 72px);
+  gap: clamp(28px, 5vw, 52px);
   align-items: start;
 }
 
 .spa-contact-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(36px, 6vw, 72px);
+  gap: clamp(28px, 4vw, 52px);
   align-items: start;
 }
 
 .spa-process-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-8);
+  gap: var(--space-6);
   position: relative;
-  margin-bottom: var(--space-12);
+  margin-bottom: var(--space-8);
 }
 
 @media (min-width: 768px) {

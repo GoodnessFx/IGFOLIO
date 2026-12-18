@@ -19,7 +19,7 @@ function ProblemCard({ number, title, desc, index }: { number: string; title: st
         background: "var(--surface)",
         border: "1px solid var(--hairline)",
         borderRadius: "var(--radius-card)",
-        padding: "36px 32px",
+        padding: "26px 24px",
         boxShadow: "var(--shadow-sm)",
       }}
     >
@@ -90,11 +90,11 @@ export function ProblemSection() {
     <section
       style={{
         background: "var(--surface-raised)",
-        padding: "96px clamp(20px, 5vw, 60px)",
+        padding: "60px clamp(20px, 4vw, 48px)",
       }}
     >
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-        <div ref={headingRef} style={{ textAlign: "center", marginBottom: "56px" }}>
+        <div ref={headingRef} style={{ textAlign: "center", marginBottom: "36px" }}>
           <motion.h2
             custom={0}
             initial="hidden"
@@ -134,7 +134,7 @@ export function ProblemSection() {
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-            gap: "24px",
+            gap: "18px",
           }}
         >
           {problems.map((p, i) => (

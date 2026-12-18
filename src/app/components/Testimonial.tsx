@@ -11,7 +11,7 @@ export function Testimonial() {
     <section
       style={{
         background: "var(--bg)",
-        padding: "96px clamp(20px, 5vw, 60px)",
+        padding: "56px clamp(20px, 4vw, 48px)",
       }}
     >
       <div
@@ -31,7 +31,7 @@ export function Testimonial() {
             background: "var(--surface)",
             border: "1px solid var(--hairline)",
             borderRadius: "var(--radius-card)",
-            padding: "clamp(32px, 5vw, 56px)",
+            padding: "clamp(24px, 4vw, 40px)",
             boxShadow: "var(--shadow-md)",
           }}
         >

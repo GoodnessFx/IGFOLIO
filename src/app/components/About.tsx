@@ -35,7 +35,7 @@ export function About() {
       id="about"
       style={{
         background: "var(--surface-raised)",
-        padding: "96px clamp(20px, 5vw, 60px)",
+        padding: "60px clamp(20px, 4vw, 48px)",
       }}
     >
       <div

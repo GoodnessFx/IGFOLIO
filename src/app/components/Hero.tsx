@@ -246,9 +246,8 @@ export function Hero() {
     <section
       id="hero"
       style={{
-        minHeight: "92vh",
-        paddingTop: "96px",
-        paddingBottom: "32px",
+        paddingTop: "80px",
+        paddingBottom: "40px",
         display: "flex",
         alignItems: "center",
       }}
@@ -258,7 +257,7 @@ export function Hero() {
         style={{
           maxWidth: "1100px",
           margin: "0 auto",
-          padding: "40px clamp(20px, 5vw, 60px)",
+          padding: "24px clamp(20px, 4vw, 48px)",
           width: "100%",
         }}
       >

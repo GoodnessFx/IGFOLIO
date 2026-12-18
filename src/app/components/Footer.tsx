@@ -15,7 +15,7 @@ export function Footer() {
       style={{
         background: "var(--bg)",
         borderTop: "1px solid var(--hairline)",
-        padding: "44px clamp(20px, 5vw, 60px) calc(108px + env(safe-area-inset-bottom, 0px))",
+        padding: "32px clamp(20px, 4vw, 48px) calc(92px + env(safe-area-inset-bottom, 0px))",
         textAlign: "center",
       }}
     >

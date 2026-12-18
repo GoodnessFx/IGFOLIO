@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { motion, useInView, AnimatePresence, type PanInfo } from "motion/react";
-import { ExternalLink, Github, X, Sparkles, ArrowUpRight } from "lucide-react";
+import { ExternalLink, Github, X, ArrowUpRight } from "lucide-react";
 import { projects, palettes, type Project } from "../data/projects";
 import {
   cardRevealVariants,
@@ -542,42 +542,29 @@ const TABS: { label: string; value: FilterTab }[] = [
 
 function matchesFilter(project: Project, tab: FilterTab): boolean {
   if (tab === "all" || tab === "web-apps") return true;
-  const hay = `${project.type} ${project.tags.join(" ")}`.toLowerCase();
-  if (tab === "ai-agents") {
-    return hay.includes("ai") || hay.includes("gpt") || hay.includes("claude") || hay.includes("langgraph");
-  }
-  if (tab === "web3") {
-    return hay.includes("solidity") || hay.includes("blockchain") || hay.includes("on-chain") || hay.includes("zk") || hay.includes("smart contract") || hay.includes("polygon");
-  }
-  return true;
+  return project.category === tab;
 }
 
 export function Projects() {
   const [active, setActive] = useState<FilterTab>("all");
-  const [showAll, setShowAll] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const headingRef = useRef<HTMLDivElement>(null);
   const inView = useInView(headingRef, { once: true, margin: "-60px" });
 
-  const featured = projects.filter(p => p.featured);
-  const standard = projects.filter(p => !p.featured);
-
-  const filteredStandard = standard.filter(p => matchesFilter(p, active));
-
-  const visibleStandard = showAll ? filteredStandard : filteredStandard.slice(0, 6);
+  const visibleProjects = projects.filter(p => matchesFilter(p, active));
 
   return (
     <section
       id="work"
       style={{
         background: "var(--surface)",
-        padding: "96px clamp(20px, 5vw, 60px)",
+        padding: "60px clamp(20px, 4vw, 48px)",
         borderTop: "1px solid var(--hairline)",
         borderBottom: "1px solid var(--hairline)",
       }}
     >
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-        <div ref={headingRef} style={{ marginBottom: "48px" }}>
+        <div ref={headingRef} style={{ marginBottom: "32px" }}>
           <motion.div
             custom={0}
             initial="hidden"
@@ -638,7 +625,6 @@ export function Projects() {
                   onClick={() => {
                     triggerHapticTick();
                     setActive(tab.value);
-                    setShowAll(false);
                   }}
                   style={{
                     position: "relative",
@@ -676,138 +662,21 @@ export function Projects() {
           </div>
         </div>
 
-        {/* Featured projects */}
-        {(active === "all" || active === "web-apps" || active === "web3") && (
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-              gap: "24px",
-              marginBottom: "24px",
-            }}
-          >
-            {featured.map((p, i) => (
-              <ProjectCard key={p.id} project={p} index={i} onSelect={setSelectedProject} />
-            ))}
-          </div>
-        )}
-
-        {/* Standard grid */}
+        {/* 3-Project Grid */}
         <AnimatePresence mode="wait">
           <div
             key={active}
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-              gap: "24px",
+              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+              gap: "18px",
             }}
           >
-            {visibleStandard.length > 0 ? (
-              visibleStandard.map((p, i) => (
-                <ProjectCard key={p.id} project={p} index={i} onSelect={setSelectedProject} />
-              ))
-            ) : (
-              <div
-                style={{
-                  gridColumn: "1 / -1",
-                  textAlign: "center",
-                  padding: "64px 24px",
-                  background: "var(--surface-raised)",
-                  borderRadius: "var(--radius-card)",
-                  border: "1px solid var(--hairline)",
-                }}
-              >
-                <div
-                  style={{
-                    width: "48px",
-                    height: "48px",
-                    borderRadius: "var(--radius-pill)",
-                    background: "var(--surface)",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    color: "var(--accent-ink)",
-                    marginBottom: "16px",
-                    boxShadow: "var(--shadow-sm)",
-                  }}
-                >
-                  <Sparkles size={20} />
-                </div>
-                <div
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontSize: "24px",
-                    color: "var(--text-primary)",
-                    marginBottom: "8px",
-                  }}
-                >
-                  Coming Soon
-                </div>
-                <p
-                  style={{
-                    fontFamily: "var(--font-sans)",
-                    fontSize: "15px",
-                    color: "var(--text-secondary)",
-                    marginBottom: "20px",
-                  }}
-                >
-                  Med spa projects launching shortly. Book a free call to discuss your clinic.
-                </p>
-                <motion.button
-                  whileTap={{ scale: 0.97 }}
-                  transition={springPress}
-                  onClick={() => {
-                    triggerHapticTick();
-                    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-                  }}
-                  style={{
-                    fontFamily: "var(--font-sans)",
-                    fontSize: "14px",
-                    fontWeight: 500,
-                    background: "var(--accent)",
-                    color: "#FFFFFF",
-                    border: "none",
-                    borderRadius: "var(--radius-control)",
-                    padding: "0 24px",
-                    minHeight: "44px",
-                    cursor: "pointer",
-                  }}
-                >
-                  Book a Free Call →
-                </motion.button>
-              </div>
-            )}
+            {visibleProjects.map((p, i) => (
+              <ProjectCard key={p.id} project={p} index={i} onSelect={setSelectedProject} />
+            ))}
           </div>
         </AnimatePresence>
-
-        {/* Load more */}
-        {filteredStandard.length > 6 && !showAll && (
-          <div style={{ textAlign: "center", marginTop: "40px" }}>
-            <motion.button
-              whileTap={{ scale: 0.97 }}
-              transition={springPress}
-              onClick={() => {
-                triggerHapticTick();
-                setShowAll(true);
-              }}
-              style={{
-                fontFamily: "var(--font-sans)",
-                fontSize: "14px",
-                fontWeight: 500,
-                color: "var(--text-primary)",
-                background: "var(--surface)",
-                border: "1px solid var(--hairline-strong)",
-                borderRadius: "var(--radius-control)",
-                padding: "0 28px",
-                minHeight: "48px",
-                cursor: "pointer",
-                boxShadow: "var(--shadow-sm)",
-              }}
-            >
-              Load More Projects
-            </motion.button>
-          </div>
-        )}
       </div>
 
       <AnimatePresence>

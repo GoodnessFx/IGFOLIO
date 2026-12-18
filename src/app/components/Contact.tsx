@@ -58,7 +58,7 @@ export function Contact() {
       id="contact"
       style={{
         background: "var(--surface-raised)",
-        padding: "96px clamp(20px, 5vw, 60px)",
+        padding: "60px clamp(20px, 4vw, 48px)",
       }}
     >
       <div
@@ -202,7 +202,7 @@ export function Contact() {
           style={{
             background: "var(--surface)",
             borderRadius: "var(--radius-card)",
-            padding: "clamp(24px, 4vw, 40px)",
+            padding: "clamp(20px, 3.5vw, 32px)",
             boxShadow: "var(--shadow-md)",
             border: "1px solid var(--hairline)",
           }}

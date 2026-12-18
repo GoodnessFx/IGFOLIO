@@ -126,12 +126,12 @@ export function Process() {
     <section
       style={{
         background: "var(--surface)",
-        padding: "96px clamp(20px, 5vw, 60px)",
+        padding: "60px clamp(20px, 4vw, 48px)",
         borderTop: "1px solid var(--hairline)",
       }}
     >
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-        <div ref={ref} style={{ textAlign: "center", marginBottom: "64px" }}>
+        <div ref={ref} style={{ textAlign: "center", marginBottom: "40px" }}>
           <motion.div
             custom={0}
             initial="hidden"

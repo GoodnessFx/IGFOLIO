@@ -28,11 +28,11 @@ function ServiceCard({ icon, title, description, tags, index }: ServiceCardProps
         background: "var(--surface)",
         border: "1px solid var(--hairline)",
         borderRadius: "var(--radius-card)",
-        padding: "36px 32px",
+        padding: "26px 24px",
         boxShadow: "var(--shadow-sm)",
         display: "flex",
         flexDirection: "column",
-        gap: "20px",
+        gap: "16px",
       }}
     >
       <div
@@ -157,11 +157,11 @@ export function Services() {
       id="services"
       style={{
         background: "var(--bg)",
-        padding: "96px clamp(20px, 5vw, 60px)",
+        padding: "60px clamp(20px, 4vw, 48px)",
       }}
     >
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-        <div ref={ref} style={{ marginBottom: "56px" }}>
+        <div ref={ref} style={{ marginBottom: "36px" }}>
           <motion.div
             custom={0}
             initial="hidden"
@@ -200,7 +200,7 @@ export function Services() {
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-            gap: "24px",
+            gap: "18px",
           }}
         >
           {services.map((s, i) => (

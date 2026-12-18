@@ -83,7 +83,7 @@ export function TrustBar() {
         background: "var(--surface)",
         borderTop: "1px solid var(--hairline)",
         borderBottom: "1px solid var(--hairline)",
-        padding: "56px clamp(20px, 5vw, 60px)",
+        padding: "36px clamp(20px, 4vw, 48px)",
       }}
     >
       <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
@@ -119,7 +119,7 @@ export function TrustBar() {
             fontFamily: "var(--font-mono)",
             fontSize: "11px",
             color: "var(--text-tertiary)",
-            marginTop: "28px",
+            marginTop: "20px",
             letterSpacing: "0.05em",
           }}
         >
