@@ -71,18 +71,18 @@ export function ProblemSection() {
   const problems = [
     {
       number: "01",
-      title: "Slow, fragile MVPs.",
-      desc: "60% of users bounce when a product feels sluggish or broken. Speed and polish are non-negotiable.",
+      title: "Unchecked smart contract risk.",
+      desc: "A single overlooked reentrancy, access-control, or logic flaw can drain a protocol in seconds.",
     },
     {
       number: "02",
-      title: "Disconnected AI & Web3 flows.",
-      desc: "Great models and smart contracts fail when the interface creates friction instead of clarity.",
+      title: "Manual workflows slowing teams down.",
+      desc: "Repetitive engineering, ops, and research tasks burn hours that AI tools and automations should handle.",
     },
     {
       number: "03",
-      title: "Built to demo, not to scale.",
-      desc: "Hacked prototypes break under real traffic. Production systems need clean architecture from day one.",
+      title: "Fragile software under real load.",
+      desc: "Hacked prototypes break in production. Systems need clean architecture, tests, and observability from day one.",
     },
   ];
 
@@ -110,7 +110,7 @@ export function ProblemSection() {
               letterSpacing: "-0.01em",
             }}
           >
-            Most Products Fail Between Idea and Production.
+            Where Protocols &amp; Engineering Teams Lose Edge.
           </motion.h2>
           <motion.p
             custom={1}
@@ -126,7 +126,7 @@ export function ProblemSection() {
               margin: "0 auto",
             }}
           >
-            It's not the vision. It's the execution gap — slow interfaces, brittle architecture, and flows that lose users before they convert.
+            Security gaps, manual bottlenecks, and brittle code cost more than time — they cost trust and momentum.
           </motion.p>
         </div>
 

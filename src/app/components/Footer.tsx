@@ -57,7 +57,7 @@ export function Footer() {
             margin: 0,
           }}
         >
-          © 2026 Goodness Iyamah — Full-Stack, AI & Web3 Engineer
+          © 2026 Goodness Iyamah — Blockchain Auditor &amp; Software Engineer
         </p>
       </div>
     </footer>

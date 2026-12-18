@@ -149,27 +149,27 @@ export function Services() {
   const services = [
     {
       indexLabel: "01",
-      category: "Engineering",
-      title: "Full-Stack Web Applications",
+      category: "Security",
+      title: "Blockchain & Smart Contract Audits",
       description:
-        "End-to-end React, Next.js, and Node.js products built for speed, clean UX, and production scale — from zero to launch.",
-      tags: ["React / Next.js", "TypeScript", "PostgreSQL", "Lighthouse 95+"],
+        "Deep manual line-by-line review, invariant & fuzz testing, and actionable remediation reports to secure Solidity protocols before mainnet.",
+      tags: ["Solidity", "Foundry Fuzzing", "Threat Modeling", "Audit Reports"],
     },
     {
       indexLabel: "02",
-      category: "Automation",
-      title: "Autonomous AI Agents & Workflows",
+      category: "AI Automation",
+      title: "AI Tools & Workflow Automations",
       description:
-        "Production AI systems powered by Claude, OpenAI, and LangGraph — from B2B outreach and WhatsApp assistants to multi-agent pipelines.",
-      tags: ["Claude API", "LangGraph", "Playwright", "BullMQ / Redis"],
+        "Custom AI agents, internal developer tools, and automated pipelines using Claude, OpenAI, and Playwright to eliminate manual bottlenecks.",
+      tags: ["Claude API", "AI Agents", "Playwright", "Node.js / TypeScript"],
     },
     {
       indexLabel: "03",
-      category: "On-Chain",
-      title: "Web3 Protocols & Smart Contracts",
+      category: "Engineering",
+      title: "Full-Stack Software Engineering",
       description:
-        "Secure Solidity smart contracts, on-chain ticketing, ZK escrow, and real-time security scanners with seamless wallet UX.",
-      tags: ["Solidity", "Viem / Wagmi", "ERC-721", "Security Audits"],
+        "Production web applications, dashboards, and Web3 frontends engineered with TypeScript, React, and Next.js for speed and reliability.",
+      tags: ["React / Next.js", "TypeScript", "Viem / Wagmi", "PostgreSQL"],
     },
   ];
 
@@ -213,7 +213,7 @@ export function Services() {
               letterSpacing: "-0.01em",
             }}
           >
-            Three Pillars of What I Ship
+            Security, Software &amp; AI Automation
           </motion.h2>
         </div>
 

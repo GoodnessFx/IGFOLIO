@@ -1,12 +1,12 @@
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Briefcase, Sparkles, User, Mail, Search, X, ArrowUpRight } from "lucide-react";
+import { Briefcase, Layers, User, Mail, Search, X, ArrowUpRight } from "lucide-react";
 import { springPress, springDefault, springSheet, triggerHapticTick } from "../lib/motion";
 import { projects } from "../data/projects";
 
 const NAV_ITEMS = [
   { label: "Work", href: "work", icon: Briefcase },
-  { label: "Services", href: "services", icon: Sparkles },
+  { label: "Services", href: "services", icon: Layers },
   { label: "About", href: "about", icon: User },
   { label: "Contact", href: "contact", icon: Mail },
 ] as const;
@@ -189,7 +189,7 @@ export function Nav() {
                   marginTop: "2px",
                 }}
               >
-                Full-Stack · AI & Web3 Engineer · Available
+                Blockchain Auditor · Software & AI Engineer
               </span>
             )}
           </motion.button>

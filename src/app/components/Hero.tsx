@@ -87,7 +87,7 @@ function BrowserMockup() {
             GoodnessFx
           </span>
           <div style={{ display: "flex", gap: "14px" }}>
-            {["Work", "AI Agents", "Web3", "Contact"].map(l => (
+            {["Audits", "AI Tools", "Systems", "Contact"].map(l => (
               <span
                 key={l}
                 style={{
@@ -128,7 +128,7 @@ function BrowserMockup() {
               marginBottom: "10px",
             }}
           >
-            Full-Stack · AI & Web3 Systems
+            Security · Software · AI Automation
           </div>
           <div
             style={{
@@ -141,7 +141,7 @@ function BrowserMockup() {
               letterSpacing: "-0.01em",
             }}
           >
-            Products Built to Scale
+            Audited &amp; Built to Last
           </div>
           <div
             style={{
@@ -152,7 +152,7 @@ function BrowserMockup() {
               margin: "0 auto 18px",
             }}
           >
-            Autonomous AI agents, smart contracts, and high-speed web apps
+            Smart contract audits, AI developer tools, and automated workflows
           </div>
           <span
             style={{
@@ -205,9 +205,9 @@ function BrowserMockup() {
           }}
         >
           {[
-            { name: "AI Agents", desc: "Claude & LangGraph", sym: "✦" },
-            { name: "Web3 Apps", desc: "Solidity & Viem", sym: "◆" },
-            { name: "Full-Stack", desc: "React & Next.js", sym: "◈" },
+            { name: "Audits", desc: "Solidity & Invariants", sym: "◈" },
+            { name: "AI Tools", desc: "Agents & Workflows", sym: "✦" },
+            { name: "Software", desc: "Full-Stack Systems", sym: "◆" },
           ].map(s => (
             <div
               key={s.name}
@@ -277,7 +277,7 @@ export function Hero() {
               marginBottom: "20px",
             }}
           >
-            Full-Stack, AI & Web3 Engineer
+            Blockchain Auditor &amp; Software Engineer
           </motion.div>
 
           <motion.h1
@@ -295,7 +295,7 @@ export function Hero() {
               letterSpacing: "-0.02em",
             }}
           >
-            Engineering Products That Ship & Scale.
+            Securing Protocols. Building AI Tools &amp; Automations.
           </motion.h1>
 
           <motion.p
@@ -312,7 +312,7 @@ export function Hero() {
               marginBottom: "32px",
             }}
           >
-            I design and build production web applications, autonomous AI agents, and decentralized protocols — crafted for speed, reliability, and real-world impact.
+            I'm a Blockchain Auditor and Software Engineer — I uncover smart contract vulnerabilities before launch and build AI-powered tools and automations that save teams hundreds of hours.
           </motion.p>
 
           <motion.div
@@ -388,9 +388,9 @@ export function Hero() {
             }}
           >
             {[
-              "✓ Teams in US · UAE · Europe",
-              "✓ 22+ production apps shipped",
-              "✓ Lighthouse 95+ on every build",
+              "✓ Smart contract security & invariants",
+              "✓ AI tools & workflow automations",
+              "✓ Production full-stack software",
             ].map((item, i) => (
               <span key={i} style={{ display: "flex", alignItems: "center" }}>
                 {i > 0 && (

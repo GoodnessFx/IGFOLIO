@@ -142,7 +142,7 @@ export function About() {
               fontWeight: 400,
             }}
           >
-            "I'm Goodness — a full-stack, AI, and Web3 engineer focused on shipping products that actually work in production."
+            "I'm Goodness — a Blockchain Auditor and Software Engineer who builds resilient systems, AI tools, and automations."
           </motion.p>
 
           <motion.div
@@ -160,7 +160,7 @@ export function About() {
                 marginBottom: "16px",
               }}
             >
-              Over the past 3 years I've shipped 22+ projects across AI agents, decentralized protocols, cross-border payments, and high-speed web apps — from on-chain ticketing and smart contract guardians to autonomous sales and trading systems.
+              I audit smart contracts and decentralized protocols to catch critical vulnerabilities early, and I engineer full-stack software alongside AI-powered tools and automations that turn complex workflows into reliable products.
             </p>
             <p
               style={{
@@ -171,7 +171,7 @@ export function About() {
                 marginBottom: "16px",
               }}
             >
-              Based in Nigeria and working with founders and teams across the US, UAE, and Europe. I'm timezone-flexible, respond within hours, and own the stack end-to-end.
+              Based in Nigeria and working with founders, security teams, and startups across the US, UAE, and Europe. I'm timezone-flexible, respond within hours, and own the work end-to-end.
             </p>
             <p
               style={{
@@ -182,7 +182,7 @@ export function About() {
                 marginBottom: "32px",
               }}
             >
-              You don't just get code. You get a product-minded engineer who thinks about architecture, UX, and scale six months ahead.
+              Whether you need a protocol audited, an AI automation built, or a product shipped from scratch, you get an engineer who thinks about security, speed, and scale.
             </p>
           </motion.div>
 
