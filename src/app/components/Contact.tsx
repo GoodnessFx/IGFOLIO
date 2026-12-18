@@ -51,22 +51,33 @@ export function Contact() {
           publicKey
         );
       } else {
-        const res = await fetch("https://formsubmit.co/ajax/goodnessiyamah1@gmail.com", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            name,
-            company: clinic || "Not specified",
-            email,
-            message,
-            _subject: `Portfolio Message from ${name}`,
-            _template: "table",
-          }),
-        });
-        if (!res.ok) throw new Error("Form submission failed");
+        const controller = new AbortController();
+        const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+        try {
+          const res = await fetch("https://formsubmit.co/ajax/goodnessiyamah1@gmail.com", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            signal: controller.signal,
+            body: JSON.stringify({
+              name,
+              company: clinic || "Not specified",
+              email,
+              message,
+              _subject: `Portfolio Message from ${name}`,
+              _template: "table",
+            }),
+          });
+          if (!res.ok) throw new Error("Form submission failed");
+          const data = await res.json().catch(() => null);
+          if (data && (data.success === false || data.success === "false")) {
+            throw new Error(data.message || "Form submission rejected");
+          }
+        } finally {
+          window.clearTimeout(timeoutId);
+        }
       }
       setSubmitted(true);
     } catch {
